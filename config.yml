@@ -1,0 +1,38 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "images"
+public_folder: "/images"
+
+collections:
+  - name: "catalogue"
+    label: "Mes Modèles de Tenues"
+    files:
+      - name: "produits"
+        label: "Liste des Tenues"
+        file: "produits.json"
+        fields:
+          - name: "items"
+            label: "Tenues"
+            widget: "list"
+            fields:
+              - { label: "Titre du modèle", name: "titre", widget: "string" }
+              - label: "Catégorie"
+                name: "categorie"
+                widget: "select"
+                options:
+                  - { label: "Packs Famille & Duos", value: "famille" }
+                  - { label: "Tenues Hommes", value: "homme" }
+                  - { label: "Tenues Femmes", value: "femme" }
+              - { label: "Description", name: "description", widget: "text" }
+              - label: "Photos du modèle"
+                name: "photos"
+                widget: "list"
+                field: { label: "Image", name: "image", widget: "image" }
+              - label: "Formules et Prix (FCFA)"
+                name: "formules"
+                widget: "list"
+                fields:
+                  - { label: "Nom de la formule (ex: Tenue Homme seule)", name: "label", widget: "string" }
+                  - { label: "Prix en FCFA (chiffres uniquement)", name: "prix", widget: "number", default: 30000 }
