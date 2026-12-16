@@ -26,7 +26,7 @@
       "formules": [
         {
           "prix": 30000,
-          "label": "Anfant"
+          "label": "Enfant"
         }
       ]
     },
@@ -123,6 +123,22 @@
         {
           "prix": 50000,
           "label": "TENUE HOMME SEUL "
+        }
+      ]
+    },
+    {
+      "description": "✨ *LE BOSS DIAMANT NOIR - ELEGANTIA* ✨\n\nCostume africain premium noir à motif diamant argenté, col officier, bande noire sur la poitrine, 4 poches à rabat boutons argentés. Pantalon slim assorti.\n\n- *Style* : Boss, militaire chic, luxe discret qui brille\n- *Idéal pour* : Mariage, gala, soirée VIP, cérémonie officielle, shooting\n\nLes logos des autres boutiques sont enlevés, fond blanc studio pour les deux.",
+      "titre": "✨ *LE BOSS DIAMANT NOIR - ELEGANTIA* ✨",
+      "categorie": "homme",
+      "photos": [
+        "/images/1000068732.jpg",
+        "/images/1000068733.jpg",
+        "/images/1000068734.jpg"
+      ],
+      "formules": [
+        {
+          "prix": 40000,
+          "label": "Tenue homme seul"
         }
       ]
     }
