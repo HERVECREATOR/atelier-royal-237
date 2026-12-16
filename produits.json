@@ -93,6 +93,22 @@
           "label": "Tenue femme seule "
         }
       ]
+    },
+    {
+      "description": "✨ *LE MARIÉ TERRACOTTA - ELEGANTIA* ✨\n\nLe costume qui fait tourner toutes les têtes le jour J !\n\nCostume 3 pièces premium blanc et terracotta brûlé : veste blanche à revers pointus terracotta XXL, gilet croisé blanc à boutons dorés avec col V terracotta, pantalon slim terracotta assorti. Nœud papillon et pochette offerts dans le style.\n\n- *Veste* : Cintrée, revers contrastés, pochette terracotta\n- *Gilet* : Double boutonnage doré, coupe en pointe\n- *Pantalon* : Slim, pli impeccable\n- *Style* : Marié moderne, dandy, audacieux et classe\n- *Idéal pour* : Mariage civil / religieux, réception, shooting, gala, anniversaire VIP\n\nPour le marié qui ne veut pas ressembler à tout le monde.\n\nDisponible chez Elegantia.",
+      "categorie": "homme",
+      "titre": "✨ *LE MARIÉ TERRACOTTA - ELEGANTIA* ✨",
+      "photos": [
+        "/images/1000068633.jpg",
+        "/images/1000068634.jpg",
+        "/images/1000068635.jpg"
+      ],
+      "formules": [
+        {
+          "prix": 80000,
+          "label": "Tenue homme seul "
+        }
+      ]
     }
   ]
 }
