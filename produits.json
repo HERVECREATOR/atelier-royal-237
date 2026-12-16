@@ -45,6 +45,22 @@
           "label": "Un ensemble femme "
         }
       ]
+    },
+    {
+      "description": "✨ *LE GÉNÉRAL ARGENT - ELEGANTIA* ✨\n\nL'autorité, la classe, le respect. Dès que vous portez cet ensemble, on vous écoute.\n\nEnsemble 2 pièces premium gris argent à fines rayures, veste saharienne col officier, bande noire contrastée sur la poitrine, 4 poches à rabat, boutons dorés royaux. Pantalon slim assorti, coupe parfaite.\n\n- *Veste* : Col mao, boutons dorés, finitions noires, cintrée\n- *Pantalon* : Slim, pli marqué, tombe impeccable\n- *Style* : Militaire chic, présidentiel, moderne\n- *Idéal pour* : Mariage, dot, baptême, bureau VIP, cérémonie officielle, shooting\n\nPour l'homme qui veut se démarquer sans cravate.\n\nDisponible chez Elegantia.",
+      "categorie": "homme",
+      "titre": "✨ *LE GÉNÉRAL ARGENT - ELEGANTIA* ✨",
+      "photos": [
+        "/images/1000068408.jpg",
+        "/images/1000068406.jpg",
+        "/images/1000068407.jpg"
+      ],
+      "formules": [
+        {
+          "prix": 50000,
+          "label": "Un tenu pour homme "
+        }
+      ]
     }
   ]
 }
