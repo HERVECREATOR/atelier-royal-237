@@ -109,6 +109,22 @@
           "label": "Tenue homme seul "
         }
       ]
+    },
+    {
+      "description": "✨ *LE SÉNATEUR - ELEGANTIA* ✨\n\nEnsemble 3 pièces noir premium + long gilet sans manches à carreaux noir & blanc. Tunique noire col rond, pantalon slim noir. Le gilet long donne l'allure d'un notable moderne.\n\n- *Style* : Sobre, puissant, intellectuel chic\n- *Idéal pour* : Dot, mariage traditionnel, baptême, réunion VIP, dimanche",
+      "categorie": "homme",
+      "titre": "✨ *LE SÉNATEUR - ELEGANTIA* ✨",
+      "photos": [
+        "/images/1000068729.jpg",
+        "/images/1000068730.jpg",
+        "/images/1000068731.jpg"
+      ],
+      "formules": [
+        {
+          "prix": 50000,
+          "label": "TENUE HOMME SEUL "
+        }
+      ]
     }
   ]
 }
