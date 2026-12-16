@@ -13,6 +13,22 @@
           "label": "TENUE HOMME"
         }
       ]
+    },
+    {
+      "titre": "✨ *ENSEMBLE PRINCE VERT ÉMERAUDE - ELEGANTIA* ✨",
+      "categorie": "famille",
+      "description": "✨ *ENSEMBLE PRINCE VERT ÉMERAUDE - ELEGANTIA* ✨\n\nOffrez à votre petit prince une allure royale et distinguée !\n\nEnsemble 2 pièces haut de gamme composé d'une veste saharienne à col officier et d'un pantalon slim assorti, dans un magnifique vert émeraude profond.\n\n- *Veste* : Col mao élégant, fermeture à boutons dorés, 2 poches poitrine à rabat avec boutons dorés, finitions couture impeccables\n- *Pantalon* : Coupe droite slim, pli marqué, tombe parfaitement\n- *Style* : Chic, moderne et intemporel, inspiration africaine premium\n- *Idéal pour* : Mariage, baptême, communion, anniversaire, fête, shooting photo\n\nUne tenue qui allie confort et prestance, pour que votre enfant soit le plus élégant de la cérémonie.\n\nDisponible chez Elegantia",
+      "photos": [
+        "/images/1000067876.jpg",
+        "/images/1000068358.jpg",
+        "/images/1000068359.jpg"
+      ],
+      "formules": [
+        {
+          "prix": 30000,
+          "label": "Anfant"
+        }
+      ]
     }
   ]
 }
