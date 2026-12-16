@@ -77,6 +77,22 @@
           "label": "Tenue homme seul "
         }
       ]
+    },
+    {
+      "description": "✨ *LA DÉESSE D'OR - ELEGANTIA* ✨\n\nBrillez comme le soleil, on ne verra que vous !\n\nRobe dentelle premium jaune moutarde doré, motif floral en relief, coupe crayon qui épouse les formes, manches cloche évasées très élégantes, fermeture éclair dorée sur toute la longueur, petite fente devant.\n\n- *Coupe* : Cintrée, longueur genou, valorise les courbes\n- *Détails* : Dentelle brodée, col rond fendu, manches volantées\n- *Style* : Glamour, féminin, grande dame\n- *Idéal pour* : Mariage, baptême, anniversaire, dîner gala, cérémonie, église VIP\n\nPour la femme qui assume sa beauté et sa prestance.\n\nDisponible chez Elegantia.",
+      "titre": "✨ *LA DÉESSE D'OR - ELEGANTIA* ✨",
+      "categorie": "femme",
+      "photos": [
+        "/images/1000068604.jpg",
+        "/images/1000068603.jpg",
+        "/images/1000068602.jpg"
+      ],
+      "formules": [
+        {
+          "prix": 45000,
+          "label": "Tenue femme seule "
+        }
+      ]
     }
   ]
 }
