@@ -361,4 +361,164 @@
                 <h4>✂️ Finitions Garanties</h4>
                 <p>Tissus sélectionnés avec soin et broderies résistantes au lavage.</p>
             </div>
-        </div>
+        </div>    <footer>
+        &copy; 2026 L'Atelier Royal 237 - Tous droits réservés. Contact WhatsApp : +237 691 12 04 67 / +237 670 92 11 39
+    </footer>
+
+    <script>
+        const WHATSAPP_NUMBER = "237691120467";
+        let PRODUITS = [];
+        const currentPhotoIndex = {};
+
+        async function loadProducts() {
+            try {
+                const response = await fetch('produits.json');
+                const data = await response.json();
+                PRODUITS = data.items.map((item, index) => ({
+                    id: "prod" + (index + 1),
+                    ...item
+                }));
+                renderCatalog();
+            } catch (error) {
+                document.getElementById("catalog").innerHTML = "<p style='text-align:center; padding: 30px; color: #555;'>Aucun modele publie pour le moment.</p>";
+            }
+        }
+
+        function renderCatalog(filter = "all") {
+            const catalog = document.getElementById("catalog");
+            catalog.innerHTML = "";
+            const filtered = filter === "all" ? PRODUITS : PRODUITS.filter(p => p.categorie === filter);
+
+            filtered.forEach(prod => {
+                currentPhotoIndex[prod.id] = 0;
+                const firstFormula = prod.formules[0];
+                const initialPrice = firstFormula ? firstFormula.prix.toLocaleString('fr-FR') : "30 000";
+                const hasMultiplePhotos = prod.photos && prod.photos.length > 1;
+                const firstPhoto = (prod.photos && prod.photos[0]) ? prod.photos[0] : "";
+
+                let optionsHtml = (prod.formules || []).map(f => 
+                    `<option value="${f.prix}" data-label="${f.label}">${f.label} (${f.prix.toLocaleString('fr-FR')} FCFA)</option>`
+                ).join("");
+
+                const card = `
+                    <div class="product-card" id="${prod.id}">
+                        <div class="carousel">
+                            <img id="img-${prod.id}" src="${firstPhoto}" alt="${prod.titre}">
+                            ${hasMultiplePhotos ? `
+                                <button class="carousel-btn prev-btn" onclick="changePhoto('${prod.id}', -1)">&#10094;</button>
+                                <button class="carousel-btn next-btn" onclick="changePhoto('${prod.id}', 1)">&#10095;</button>
+                                <div class="photo-counter" id="counter-${prod.id}">1 / ${prod.photos.length}</div>
+                            ` : ''}
+                        </div>
+                        <div class="product-info">
+                            <span class="tag-stock">Pret-a-porter & Sur mesure</span>
+                            <h3 class="product-title">${prod.titre}</h3>
+                            <p class="product-desc">${prod.description}</p>
+                            <div class="price-display" id="price-${prod.id}">${initialPrice} FCFA</div>
+
+                            <div class="form-group">
+                                <label>1. Choisissez votre formule :</label>
+                                <select id="pack-${prod.id}" onchange="updatePrice('${prod.id}')">${optionsHtml}</select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>2. Type de commande :</label>
+                                <select id="type-${prod.id}" onchange="toggleMeasureOption('${prod.id}')">
+                                    <option value="Pret-a-porter (Stock immediat)">Pret-a-porter (Stock immediat)</option>
+                                    <option value="Confection Sur Mesure">Confection Sur Mesure</option>
+                                </select>
+                            </div>
+
+                            <div class="measure-box" id="measure-box-${prod.id}">
+                                <label>Option de prise de mesures :</label>
+                                <select id="measure-method-${prod.id}">
+                                    <option value="Prise de mesures a domicile">Prise de mesures a domicile</option>
+                                    <option value="Sur rendez-vous a l'endroit de mon choix">Sur rendez-vous a l'endroit de mon choix</option>
+                                    <option value="En atelier ou guidee par video WhatsApp">En atelier ou guidee par video WhatsApp</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>3. Taille(s) ou precisions :</label>
+                                <input type="text" id="size-${prod.id}" placeholder="Ex: Homme XL, Femme L, Enfant 4 ans...">
+                            </div>
+
+                            <div class="form-group">
+                                <label>4. Ville / Quartier (Livraison ou RDV mesures) :</label>
+                                <input type="text" id="city-${prod.id}" placeholder="Ex: Yaounde - Bastos">
+                            </div>
+
+                            <button class="btn-whatsapp" onclick="orderWhatsApp('${prod.titre.replace(/'/g, "\\'")}', '${prod.id}')">
+                                Commander sur WhatsApp
+                            </button>
+                        </div>
+                    </div>
+                `;
+                catalog.innerHTML += card;
+            });
+        }
+
+        function toggleMeasureOption(prodId) {
+            const typeValue = document.getElementById('type-' + prodId).value;
+            document.getElementById('measure-box-' + prodId).style.display = (typeValue === "Confection Sur Mesure") ? "block" : "none";
+        }
+
+        function changePhoto(prodId, direction) {
+            const prod = PRODUITS.find(p => p.id === prodId);
+            const total = prod.photos.length;
+            currentPhotoIndex[prodId] = (currentPhotoIndex[prodId] + direction + total) % total;
+            const newIdx = currentPhotoIndex[prodId];
+            document.getElementById(`img-${prodId}`).src = prod.photos[newIdx];
+            document.getElementById(`counter-${prodId}`).innerText = `${newIdx + 1} / ${total}`;
+        }
+
+        function filterProducts(category, btnElement) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btnElement.classList.add('active');
+            renderCatalog(category);
+        }
+
+        function updatePrice(prodId) {
+            const select = document.getElementById('pack-' + prodId);
+            document.getElementById('price-' + prodId).innerText = parseInt(select.value).toLocaleString('fr-FR') + " FCFA";
+        }
+
+        function orderWhatsApp(productName, prodId) {
+            const packSelect = document.getElementById('pack-' + prodId);
+            const packLabel = packSelect.options[packSelect.selectedIndex].getAttribute('data-label');
+            const price = parseInt(packSelect.value).toLocaleString('fr-FR');
+            const orderType = document.getElementById('type-' + prodId).value;
+            const measureMethod = document.getElementById('measure-method-' + prodId).value;
+            const size = document.getElementById('size-' + prodId).value.trim() || "A definir ensemble";
+            const city = document.getElementById('city-' + prodId).value.trim() || "Non precisee";
+
+            let measureLine = (orderType === "Confection Sur Mesure") ? `Prise de mesures : ${measureMethod}\n` : "";
+
+            const message = `Bonjour L'Atelier Royal 237 ! Je souhaite passer commande :\n\n` +
+                            `Modele : ${productName}\n` +
+                            `Formule : ${packLabel}\n` +
+                            `Option : ${orderType}\n` +
+                            measureLine +
+                            `Tailles : ${size}\n` +
+                            `Lieu / Quartier : ${city}\n` +
+                            `Total estime : ${price} FCFA\n\n` +
+                            `Comment finaliser le paiement ou le rendez-vous ?`;
+
+            const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
+            window.open(url, '_blank');
+        }
+
+        if (window.netlifyIdentity) {
+            window.netlifyIdentity.on("init", user => {
+                if (!user) {
+                    window.netlifyIdentity.on("login", () => {
+                        document.location.href = "/admin/";
+                    });
+                }
+            });
+        }
+
+        loadProducts();
+    </script>
+</body>
+</html>
