@@ -1,12 +1,364 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="fr">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gestion Boutique - L'Atelier Royal 237</title>
-  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'Atelier Royal 237 - Tenues Traditionnelles & Packs Famille</title>
+    <!-- Script obligatoire pour l'espace administrateur Netlify (/admin) -->
+    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+    <!-- Emplacement pour votre Pixel Facebook ou TikTok -->
+    <style>
+        :root {
+            --primary: #5c1926; /* Bordeaux royal */
+            --secondary: #d4af37; /* Doré prestige */
+            --dark: #1e1e24;
+            --light: #f8f9fa;
+            --whatsapp: #25D366;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .top-bar {
+            background-color: var(--dark);
+            color: #fff;
+            text-align: center;
+            padding: 8px 10px;
+            font-size: 0.85rem;
+        }
+
+        .top-bar span {
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        header {
+            background-color: #fff;
+            padding: 15px 20px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header h1 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        header p {
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, #2c0b12 100%);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .hero h2 {
+            font-size: 1.7rem;
+            margin-bottom: 8px;
+        }
+
+        .hero p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto 15px;
+        }
+
+        .badges {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: rgba(255,255,255,0.15);
+            border: 1px solid var(--secondary);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 25px auto 10px;
+            padding: 0 15px;
+        }
+
+        .filter-btn {
+            background: #fff;
+            border: 1px solid #ddd;
+            padding: 8px 18px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--dark);
+            transition: all 0.2s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .carousel {
+            position: relative;
+            width: 100%;
+            height: 360px;
+            background-color: #eee;
+            overflow: hidden;
+        }
+
+        .carousel img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.55);
+            color: #fff;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .carousel-btn:hover {
+            background: rgba(0, 0, 0, 0.85);
+        }
+
+        .prev-btn { left: 10px; }
+        .next-btn { right: 10px; }
+
+        .photo-counter {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.65);
+            color: #fff;
+            font-size: 0.75rem;
+            padding: 3px 10px;
+            border-radius: 12px;
+        }
+
+        .product-info {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .tag-stock {
+            display: inline-block;
+            background: #e6f4ea;
+            color: #137333;
+            font-size: 0.75rem;
+            font-weight: bold;
+            padding: 4px 8px;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            width: fit-content;
+        }
+
+        .product-title {
+            font-size: 1.25rem;
+            color: var(--dark);
+            margin-bottom: 6px;
+        }
+
+        .product-desc {
+            font-size: 0.9rem;
+            color: #555;
+            margin-bottom: 12px;
+        }
+
+        .price-display {
+            font-size: 1.45rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: #333;
+        }
+
+        .form-group select, .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            background-color: #fff;
+        }
+
+        .measure-box {
+            background-color: #fdf8eb;
+            border: 1px solid #e6d29c;
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            display: none;
+        }
+
+        .btn-whatsapp {
+            margin-top: auto;
+            background-color: var(--whatsapp);
+            color: #fff;
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #1ebe57;
+        }
+
+        .guarantees {
+            background: #fff;
+            margin-top: 40px;
+            padding: 25px;
+            border-radius: 12px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .guarantee-item h4 {
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .guarantee-item p {
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #777;
+            font-size: 0.85rem;
+            margin-top: 30px;
+        }
+    </style>
 </head>
 <body>
-  <script src="https://unpkg.com@^3.0.0/dist/decap-cms.js"></script>
-</body>
-</html>
+
+    <div class="top-bar">
+        🚚 Livraison & prise de mesures à domicile à <span>Yaoundé, Douala</span> et expédition partout au Cameroun !
+    </div>
+
+    <header>
+        <h1>L'Atelier Royal 237</h1>
+        <p>Prêt-à-porter de luxe & Confection sur mesure</p>
+    </header>
+
+    <section class="hero">
+        <h2>L'Élégance Traditionnelle en Famille</h2>
+        <p>Des finitions brodées d'exception en tissu premium. Disponible immédiatement en stock ou confectionné à vos mesures exactes.</p>
+        <div class="badges">
+            <span class="badge">✨ Prêt-à-porter en stock</span>
+            <span class="badge">📏 Mesures à domicile / RDV</span>
+            <span class="badge">💳 Paiement MoMo / OM / Livraison</span>
+        </div>
+    </section>
+
+    <div class="filters">
+        <button class="filter-btn active" onclick="filterProducts('all', this)">Tout voir</button>
+        <button class="filter-btn" onclick="filterProducts('famille', this)">Packs Famille & Duos</button>
+        <button class="filter-btn" onclick="filterProducts('homme', this)">Tenues Hommes</button>
+        <button class="filter-btn" onclick="filterProducts('femme', this)">Tenues Femmes</button>
+    </div>
+
+    <div class="container">
+        <div class="products-grid" id="catalog"></div>
+
+        <div class="guarantees">
+            <div class="guarantee-item">
+                <h4>🏠 Mesures à domicile ou sur RDV</h4>
+                <p>Notre tailleur se déplace chez vous, à votre bureau ou à l'endroit de votre choix pour prendre vos mesures.</p>
+            </div>
+            <div class="guarantee-item">
+                <h4>💳 Paiement Sécurisé</h4>
+                <p>MTN Mobile Money, Orange Money ou paiement cash à la livraison (selon ville).</p>
+            </div>
+            <div class="guarantee-item">
+                <h4>✂️ Finitions Garanties</h4>
+                <p>Tissus sélectionnés avec soin et broderies résistantes au lavage.</p>
+            </div>
+        </div>
