@@ -15,22 +15,6 @@
       ]
     },
     {
-      "titre": "✨ *ENSEMBLE PRINCE VERT ÉMERAUDE - ELEGANTIA* ✨",
-      "categorie": "famille",
-      "description": "✨ *ENSEMBLE PRINCE VERT ÉMERAUDE - ELEGANTIA* ✨\n\nOffrez à votre petit prince une allure royale et distinguée !\n\nEnsemble 2 pièces haut de gamme composé d'une veste saharienne à col officier et d'un pantalon slim assorti, dans un magnifique vert émeraude profond.\n\n- *Veste* : Col mao élégant, fermeture à boutons dorés, 2 poches poitrine à rabat avec boutons dorés, finitions couture impeccables\n- *Pantalon* : Coupe droite slim, pli marqué, tombe parfaitement\n- *Style* : Chic, moderne et intemporel, inspiration africaine premium\n- *Idéal pour* : Mariage, baptême, communion, anniversaire, fête, shooting photo\n\nUne tenue qui allie confort et prestance, pour que votre enfant soit le plus élégant de la cérémonie.\n\nDisponible chez Elegantia",
-      "photos": [
-        "/images/1000067876.jpg",
-        "/images/1000068358.jpg",
-        "/images/1000068359.jpg"
-      ],
-      "formules": [
-        {
-          "prix": 30000,
-          "label": "Enfant"
-        }
-      ]
-    },
-    {
       "description": "✨ *LA REINE TERRACOTTA - ELEGANTIA* ✨\n\nL'ensemble qui impose le respect dès que vous entrez !\n\nEnsemble 2 pièces premium : haut cintré à imprimé africain turquoise & terracotta, manches bouffantes élégantes, ceinture qui marque la taille, boutons dorés. Pantalon large fluide terracotta, coupe palazzo qui allonge la silhouette.\n\n- *Haut* : Col V, poches poitrine, basque évasée, ceinture assortie\n- *Pantalon* : Large, fluide, poches latérales, très confortable\n- *Style* : Chic, puissant, féminin, 100% classe africaine moderne\n- *Idéal pour* : Bureau chic, mariage, baptême, dîner, cérémonie, sortie entre copines\n\nUne tenue pour la femme qui veut être élégante sans effort.\n\nDisponible chez Elegantia. Commande en inbox / WhatsApp.",
       "titre": "✨ *LA REINE TERRACOTTA - ELEGANTIA* ✨",
       "categorie": "femme",
@@ -43,6 +27,22 @@
         {
           "prix": 30000,
           "label": "Un ensemble femme "
+        }
+      ]
+    },
+    {
+      "titre": "✨ *ENSEMBLE PRINCE VERT ÉMERAUDE - ELEGANTIA* ✨",
+      "categorie": "famille",
+      "description": "✨ *ENSEMBLE PRINCE VERT ÉMERAUDE - ELEGANTIA* ✨\n\nOffrez à votre petit prince une allure royale et distinguée !\n\nEnsemble 2 pièces haut de gamme composé d'une veste saharienne à col officier et d'un pantalon slim assorti, dans un magnifique vert émeraude profond.\n\n- *Veste* : Col mao élégant, fermeture à boutons dorés, 2 poches poitrine à rabat avec boutons dorés, finitions couture impeccables\n- *Pantalon* : Coupe droite slim, pli marqué, tombe parfaitement\n- *Style* : Chic, moderne et intemporel, inspiration africaine premium\n- *Idéal pour* : Mariage, baptême, communion, anniversaire, fête, shooting photo\n\nUne tenue qui allie confort et prestance, pour que votre enfant soit le plus élégant de la cérémonie.\n\nDisponible chez Elegantia",
+      "photos": [
+        "/images/1000067876.jpg",
+        "/images/1000068358.jpg",
+        "/images/1000068359.jpg"
+      ],
+      "formules": [
+        {
+          "prix": 30000,
+          "label": "Enfant"
         }
       ]
     },
@@ -141,6 +141,22 @@
           "label": "Tenue homme seul"
         }
       ]
+    },
+    {
+      "description": "✨ *LA REINE BLANC OR - ELEGANTIA* ✨\n\nLa robe des grandes dames, celle qu'on remarque dès l'entrée !\n\nRobe midi premium en jacquard satiné blanc et or, grandes fleurs dorées en relief, manches cape fendues très élégantes, taille marquée par une fine ceinture dorée, jupe évasée qui tourne comme une princesse.\n\n- *Coupe* : Cintrée à la taille, jupe ample longueur midi\n- *Détails* : Manches cape, col rond, ceinture or offerte dans le style\n- *Style* : Royal, glamour, chic et pudique\n- *Idéal pour* : Mariage, baptême, dot, anniversaire, église VIP, gala, dîner de prestige\n\nPour la femme élégante qui veut briller sans en faire trop.\n\nDisponible chez Elegantia.",
+      "photos": [
+        "/images/1000068756.jpg",
+        "/images/1000068755.jpg",
+        "/images/1000068754.jpg"
+      ],
+      "formules": [
+        {
+          "prix": 30000,
+          "label": "Tenue femme seule "
+        }
+      ],
+      "titre": "✨ *LA REINE BLANC OR - ELEGANTIA* ✨",
+      "categorie": "femme"
     }
   ]
 }
