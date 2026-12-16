@@ -61,6 +61,22 @@
           "label": "Un tenu pour homme "
         }
       ]
+    },
+    {
+      "description": "✨ *LE ROI BLANC OR - ELEGANTIA* ✨\n\nLa pureté du blanc, la puissance de l'or. Une tenue de grand homme.\n\nEnsemble 2 pièces premium blanc cassé, longue tunique à col officier brodé or, grande broderie dorée majestueuse sur la poitrine en forme de flamme royale. Pantalon assorti.\n\n- *Tunique* : Longue, fentes latérales, boutons discrets, broderie or haute qualité\n- *Pantalon* : Droit, assorti, confortable\n- *Style* : Royal, spirituel, présidentiel, intemporel\n- *Idéal pour* : Mariage traditionnel, dot, baptême, funérailles de prestige, grande cérémonie, dimanche VIP\n\nPour l'homme respecté, le père de famille, le notable.\n\nDisponible chez Elegantia",
+      "titre": "✨ *LE ROI BLANC OR - ELEGANTIA* ✨",
+      "categorie": "homme",
+      "photos": [
+        "/images/1000068421.jpg",
+        "/images/1000068422.jpg",
+        "/images/1000068423.jpg"
+      ],
+      "formules": [
+        {
+          "prix": 30000,
+          "label": "Tenue homme seul "
+        }
+      ]
     }
   ]
 }
