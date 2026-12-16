@@ -29,6 +29,22 @@
           "label": "Anfant"
         }
       ]
+    },
+    {
+      "description": "✨ *LA REINE TERRACOTTA - ELEGANTIA* ✨\n\nL'ensemble qui impose le respect dès que vous entrez !\n\nEnsemble 2 pièces premium : haut cintré à imprimé africain turquoise & terracotta, manches bouffantes élégantes, ceinture qui marque la taille, boutons dorés. Pantalon large fluide terracotta, coupe palazzo qui allonge la silhouette.\n\n- *Haut* : Col V, poches poitrine, basque évasée, ceinture assortie\n- *Pantalon* : Large, fluide, poches latérales, très confortable\n- *Style* : Chic, puissant, féminin, 100% classe africaine moderne\n- *Idéal pour* : Bureau chic, mariage, baptême, dîner, cérémonie, sortie entre copines\n\nUne tenue pour la femme qui veut être élégante sans effort.\n\nDisponible chez Elegantia. Commande en inbox / WhatsApp.",
+      "titre": "✨ *LA REINE TERRACOTTA - ELEGANTIA* ✨",
+      "categorie": "femme",
+      "photos": [
+        "/images/1000068389.jpg",
+        "/images/1000068386.jpg",
+        "/images/1000068388.jpg"
+      ],
+      "formules": [
+        {
+          "prix": 30000,
+          "label": "Un ensemble femme "
+        }
+      ]
     }
   ]
 }
