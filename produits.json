@@ -1,0 +1,18 @@
+{
+  "items": [
+    {
+      "titre": "Tunique Royale Taupe à Chevron Brodé",
+      "categorie": "homme",
+      "description": "Tunique manches longues en tissu satiné bronze de haute qualité, sublimée par une large bande chevron brodée de motifs géométriques noirs et argentés au buste et une patte de boutonnage soignée. Coupe moderne et fluide, idéale pour vos cérémonies, mariages, dots et sorties élégantes.",
+      "photos": [
+        "/images/images-13b.jpg"
+      ],
+      "formules": [
+        {
+          "prix": 30000,
+          "label": "TENUE HOMME"
+        }
+      ]
+    }
+  ]
+}
