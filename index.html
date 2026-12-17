@@ -752,5 +752,25 @@
 
         loadProducts();
     </script>
+        <script>
+        (function() {
+            const box = document.querySelector(".modal-box");
+            const content = document.getElementById("modalContent");
+            function adapterModePaysage() {
+                if (window.innerWidth > 768) {
+                    box.style.cssText = "max-width: 920px; width: 92%; height: 84vh; max-height: 620px; border-radius: 14px; overflow: hidden; background: #fff; position: relative;";
+                    content.style.cssText = "display: grid; grid-template-columns: 1.1fr 1fr; height: 100%; overflow: hidden;";
+                    const car = content.querySelector(".modal-carousel");
+                    const img = document.getElementById("modalImg");
+                    const det = content.querySelector(".modal-details");
+                    if (car) car.style.cssText = "height: 100%; min-height: 0; background: #f3f1ed; display: flex; align-items: center; justify-content: center; position: relative;";
+                    if (img) img.style.cssText = "width: 100%; height: 100%; max-height: 82vh; object-fit: contain;";
+                    if (det) det.style.cssText = "padding: 22px; overflow-y: auto; height: 100%;";
+                }
+            }
+            new MutationObserver(adapterModePaysage).observe(content, { childList: true });
+            window.addEventListener("resize", adapterModePaysage);
+        })();
+    </script>
 </body>
 </html>
