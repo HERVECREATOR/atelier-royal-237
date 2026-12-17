@@ -157,6 +157,37 @@
       ],
       "titre": "✨ LA REINE BLANC OR - ELEGANTIA ✨",
       "categorie": "femme"
+    },
+    {
+      "formules": [
+        {
+          "prix": 20000,
+          "label": "Tenue homme seul "
+        }
+      ],
+      "description": "✨ LE BLANC PUR - ELEGANTIA✨\n\nLe blanc parfait, propre, classe, intemporel.\n\nEnsemble 2 pièces premium blanc immaculé, longue tunique col rond, broderie fine en pointillés noirs sur la poitrine en forme d'arche, fentes latérales. Pantalon slim blanc assorti.\n\n- *Tunique* : Longue, manches longues, finition nette\n- *Pantalon* : Droit slim, pli impeccable\n- *Style* : Minimaliste, spirituel, élégant, moderne\n- *Idéal pour* : Vendredi / dimanche, baptême, dot, mariage, funérailles, grande cérémonie, sortie VIP\n\nPour l'homme propre sur lui, qui n'a pas besoin d'en faire trop pour être respecté.\n\nDisponible chez Elegantia.",
+      "categorie": "homme",
+      "titre": "✨ LE BLANC PUR - ELEGANTIA✨",
+      "photos": [
+        "/images/1000070080.jpg",
+        "/images/1000070082.jpg",
+        "/images/1000070081.jpg"
+      ]
+    },
+    {
+      "formules": [
+        {
+          "prix": 15000,
+          "label": "Tenue Homme seul "
+        }
+      ],
+      "description": "✨ LE SABLE D'OR - ELEGANTIA✨\n\nLa douceur du beige, le raffinement de la broderie.\n\nEnsemble 2 pièces premium beige sable, longue tunique col officier, broderie fine noire en petites fleurs sur la poitrine et les épaules, fentes latérales. Pantalon slim assorti.\n\n- *Style* : Doux, classe, moderne, apaisant\n- *Idéal pour* : Mariage, dot, baptême, vendredi / dimanche, cérémonie, sortie VIP\n\nPour l'homme élégant qui aime les couleurs sobres mais luxueuses.\n\nDisponible chez Elegantia.",
+      "titre": "✨ LE SABLE D'OR - ELEGANTIA✨",
+      "categorie": "homme",
+      "photos": [
+        "/images/1000070113.jpg",
+        "/images/1000070114.jpg"
+      ]
     }
   ]
 }
