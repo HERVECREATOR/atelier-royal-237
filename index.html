@@ -162,7 +162,7 @@
                 const f0 = prod.formules && prod.formules[0];
                 const priceTxt = f0 ? f0.prix.toLocaleString('fr-FR') + " FCFA" : "30 000 FCFA";
                 const photo = (prod.photos && prod.photos[0]) ? prod.photos[0] : "";
-                catalog.innerHTML += `<div class="product-card" onclick="openModal('${prod.id}')"><div class="card-img-wrap"><img src="${photo}" alt="${prod.titre}"></div><div class="card-mini-info"><div class="card-mini-title">${prod.titre}</div><div class="card-mini-price">D&egrave;s ${priceTxt}</div><div class="card-mini-desc">${prod.description}</div><span class="card-mini-cta">Voir d&eacute;tails &amp; commander &rarr;</span></div></div>`;
+                catalog.innerHTML += `<div class="product-card" onclick="openModal('${prod.id}')"><div class="card-img-wrap"><img src="${photo}" alt="${prod.titre}"></div><div class="card-mini-info"><div class="card-mini-title">${prod.titre}</div><div class="card-mini-price">&Agrave; partir de ${priceTxt}</div><div class="card-mini-desc">${prod.description}</div><span class="card-mini-cta">Voir d&eacute;tails &amp; commander &rarr;</span></div></div>`;
             });
         }
         function openModal(prodId) {
