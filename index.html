@@ -1,18 +1,16 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ELEGANTIA - Votre style à vos mesures</title>
-    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
     <!-- Emplacement pour votre Pixel Facebook ou TikTok -->
     <style>
         :root {
             --primary: #4a121d;
             --secondary: #d4af37;
             --dark: #1e1e24;
-            --light: #f8f7f5;
+            --light: #f8f9fa;
             --whatsapp: #25D366;
         }
 
@@ -30,22 +28,21 @@
         }
 
         .top-bar {
-            background-color: #160609;
+            background-color: var(--dark);
             color: #fff;
             text-align: center;
             padding: 8px 12px;
-            font-size: 0.82rem;
+            font-size: 0.85rem;
         }
 
         .top-bar span {
             color: var(--secondary);
-            font-weight: 600;
+            font-weight: bold;
         }
 
-        /* En-tête ELEGANTIA */
         header {
             background: linear-gradient(135deg, #240b11 0%, #4a121d 50%, #240b11 100%);
-            padding: 20px;
+            padding: 20px 15px;
             text-align: center;
             border-bottom: 2px solid var(--secondary);
         }
@@ -55,7 +52,7 @@
             font-family: Georgia, 'Times New Roman', serif;
             font-size: 1.9rem;
             font-weight: normal;
-            letter-spacing: 7px;
+            letter-spacing: 6px;
             text-transform: uppercase;
             margin: 0;
             display: flex;
@@ -64,34 +61,39 @@
             gap: 14px;
         }
 
+        .line-deco {
+            height: 1px;
+            width: 32px;
+            background: var(--secondary);
+            display: inline-block;
+        }
+
         header p {
             color: #f5e6c4;
-            font-size: 0.8rem;
+            font-size: 0.82rem;
             letter-spacing: 3px;
             text-transform: uppercase;
             margin-top: 6px;
             font-weight: 300;
         }
 
-        /* Section Héro compacte */
         .hero {
-            background-color: #fff;
+            background: linear-gradient(135deg, var(--primary) 0%, #24080e 100%);
+            color: #fff;
             text-align: center;
-            padding: 24px 20px;
-            border-bottom: 1px solid #eae6df;
+            padding: 28px 20px;
         }
 
         .hero h2 {
-            font-size: 1.45rem;
-            color: var(--primary);
-            margin-bottom: 6px;
+            font-size: 1.55rem;
+            margin-bottom: 8px;
         }
 
         .hero p {
             font-size: 0.92rem;
-            color: #555;
-            max-width: 650px;
-            margin: 0 auto 12px;
+            opacity: 0.9;
+            max-width: 620px;
+            margin: 0 auto 14px;
         }
 
         .badges {
@@ -102,22 +104,19 @@
         }
 
         .badge {
-            background: #fdf8eb;
-            border: 1px solid #e6d29c;
-            color: var(--primary);
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid var(--secondary);
             padding: 4px 12px;
             border-radius: 20px;
             font-size: 0.78rem;
-            font-weight: 600;
         }
 
-        /* Filtres */
         .filters {
             display: flex;
             justify-content: center;
             gap: 10px;
             flex-wrap: wrap;
-            margin: 22px auto 15px;
+            margin: 24px auto 12px;
             padding: 0 15px;
         }
 
@@ -139,42 +138,39 @@
             border-color: var(--primary);
         }
 
-        /* Grille pleine largeur (3 à 4 colonnes sur PC, 2 sur mobile) */
         .container {
-            max-width: 1380px;
+            max-width: 1240px;
             margin: 15px auto 40px;
-            padding: 0 20px;
+            padding: 0 15px;
         }
 
+        /* GRILLE CATALOGUE MULTI-COLONNES */
         .products-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-            gap: 22px;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
         }
 
-        /* Carte produit épurée (Vitrine) */
         .product-card {
             background: #fff;
-            border-radius: 10px;
+            border-radius: 12px;
             overflow: hidden;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
-            cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
             display: flex;
             flex-direction: column;
-            border: 1px solid #eee;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
         }
 
         .product-card:hover {
             transform: translateY(-4px);
-            box-shadow: 0 8px 22px rgba(0,0,0,0.12);
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
         }
 
         .card-img-wrap {
-            position: relative;
             width: 100%;
-            height: 340px;
-            background-color: #f3f1ed;
+            height: 310px;
+            background: #f3f1ed;
             overflow: hidden;
         }
 
@@ -183,89 +179,32 @@
             height: 100%;
             object-fit: cover;
             object-position: top center;
-            transition: transform 0.3s;
-        }
-
-        .product-card:hover .card-img-wrap img {
-            transform: scale(1.03);
-        }
-
-        .photo-badge {
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            background: rgba(0,0,0,0.6);
-            color: #fff;
-            font-size: 0.72rem;
-            padding: 3px 8px;
-            border-radius: 12px;
-        }
-
-        .card-body {
-            padding: 15px;
-            display: flex;
-            flex-direction: column;
-            flex-grow: 1;
-        }
-
-        .card-title {
-            font-size: 1.05rem;
-            font-weight: 700;
-            color: var(--dark);
-            margin-bottom: 4px;
-        }
-
-        .card-excerpt {
-            font-size: 0.84rem;
-            color: #666;
-            margin-bottom: 10px;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
-
-        .card-footer {
-            margin-top: auto;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding-top: 10px;
-            border-top: 1px solid #f0f0f0;
-        }
-
-        .card-price {
-            font-size: 1.05rem;
-            font-weight: 700;
-            color: var(--primary);
-        }
-
-        .card-price small {
-            font-size: 0.72rem;
-            font-weight: 400;
-            color: #777;
             display: block;
         }
-                .card-mini-info {
+
+        .card-mini-info {
             padding: 15px;
             display: flex;
             flex-direction: column;
             flex-grow: 1;
         }
+
         .card-mini-title {
-            font-size: 1.05rem;
+            font-size: 1.02rem;
             font-weight: 700;
             color: var(--dark);
             margin-bottom: 4px;
         }
+
         .card-mini-price {
             font-size: 1.05rem;
             font-weight: 700;
             color: var(--primary);
             margin-bottom: 8px;
         }
+
         .card-mini-desc {
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             color: #666;
             margin-bottom: 12px;
             display: -webkit-box;
@@ -273,6 +212,7 @@
             -webkit-box-orient: vertical;
             overflow: hidden;
         }
+
         .card-mini-cta {
             margin-top: auto;
             color: var(--primary);
@@ -280,28 +220,16 @@
             font-weight: 600;
         }
 
-        .btn-details {
-            background-color: var(--primary);
-            color: #fff;
-            border: none;
-            padding: 7px 14px;
-            border-radius: 6px;
-            font-size: 0.82rem;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        /* Fenêtre Modale (Fiche détaillée au clic) */
+        /* FENETRE DETAILLEE AU CLIC (PAYSAGE SUR PC/TABLETTE, EMPILÉE SUR MOBILE) */
         .modal-overlay {
-            display: none;
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.72);
-            z-index: 1000;
-            overflow-y: auto;
-            padding: 20px 12px;
-            align-items: flex-start;
+            background: rgba(0, 0, 0, 0.75);
+            display: none;
+            align-items: center;
             justify-content: center;
+            z-index: 1000;
+            padding: 15px;
         }
 
         .modal-overlay.open {
@@ -310,72 +238,70 @@
 
         .modal-box {
             background: #fff;
-            width: 100%;
-            max-width: 920px;
             border-radius: 14px;
-            overflow: hidden;
+            width: 100%;
+            max-width: 940px;
+            height: 85vh;
+            max-height: 640px;
             position: relative;
-            margin: auto;
-            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-        }
-
-        @media (max-width: 768px) {
-            .modal-box {
-                grid-template-columns: 1fr;
-            }
-            .products-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 12px;
-            }
-            .card-img-wrap {
-                height: 230px;
-            }
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
         }
 
         .modal-close {
             position: absolute;
             top: 12px;
             right: 12px;
-            background: rgba(0,0,0,0.65);
+            background: rgba(0, 0, 0, 0.7);
             color: #fff;
             border: none;
             width: 36px;
             height: 36px;
             border-radius: 50%;
-            font-size: 1.2rem;
+            font-size: 1.4rem;
+            line-height: 1;
             cursor: pointer;
-            z-index: 10;
+            z-index: 20;
         }
 
-        .modal-gallery {
+        .modal-body {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            width: 100%;
+            height: 100%;
+        }
+
+        .modal-carousel {
             position: relative;
             background: #f3f1ed;
-            min-height: 420px;
+            width: 100%;
+            height: 100%;
             display: flex;
             align-items: center;
             justify-content: center;
+            overflow: hidden;
         }
 
-        .modal-gallery img {
+        .modal-carousel img {
             width: 100%;
-            max-height: 560px;
+            height: 100%;
             object-fit: contain;
+            display: block;
         }
 
         .carousel-btn {
             position: absolute;
             top: 50%;
             transform: translateY(-50%);
-            background: rgba(0, 0, 0, 0.55);
+            background: rgba(0, 0, 0, 0.6);
             color: #fff;
             border: none;
-            width: 38px;
-            height: 38px;
+            width: 36px;
+            height: 36px;
             border-radius: 50%;
             font-size: 1.1rem;
             cursor: pointer;
+            z-index: 10;
         }
 
         .prev-btn { left: 10px; }
@@ -383,19 +309,21 @@
 
         .photo-counter {
             position: absolute;
-            bottom: 12px;
-            right: 12px;
-            background: rgba(0,0,0,0.65);
+            bottom: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.65);
             color: #fff;
-            font-size: 0.78rem;
+            font-size: 0.75rem;
             padding: 3px 10px;
             border-radius: 12px;
         }
 
         .modal-details {
-            padding: 25px;
+            padding: 24px 26px;
+            overflow-y: auto;
             display: flex;
             flex-direction: column;
+            background: #fff;
         }
 
         .tag-stock {
@@ -411,177 +339,87 @@
         }
 
         .modal-title {
-            font-size: 1.4rem;
-            color: var(--dark);
-            margin-bottom: 8px;
-        }
-
-        .modal-desc {
-            font-size: 0.9rem;
-            color: #555;
-            margin-bottom: 14px;
-        }
-
-        .modal-price { font-size: 1.55rem; font-weight: bold; color: var(--primary); margin-bottom: 16px; }
-        .form-group { margin-bottom: 12px; }
-        .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; color: #333; }
-        .form-group select, .form-group input { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 0.95rem; background: #fff; }
-        .measure-box { background: #fdf8eb; border: 1px solid #e6d29c; padding: 10px; border-radius: 6px; margin-bottom: 12px; display: none; }
-        .btn-whatsapp { margin-top: auto; background: var(--whatsapp); color: #fff; border: none; padding: 14px; border-radius: 8px; font-size: 1rem; font-weight: bold; cursor: pointer; width: 100%; }
-        .btn-whatsapp:hover { background: #1ebe57; }
-        .guarantees { background: #fff; margin-top: 40px; padding: 25px; border-radius: 12px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
-        .guarantee-item h4 { color: var(--primary); margin-bottom: 5px; }
-        .guarantee-item p { font-size: 0.85rem; color: #666; }
-        footer { text-align: center; padding: 25px; color: #777; font-size: 0.85rem; margin-top: 30px; }
-        @media (max-width: 768px) {
-            .modal-body { grid-template-columns: 1fr; }
-            .modal-carousel { height: 380px; }
-        }
-                /* Fenêtre détaillée en mode paysage (PC & Tablette) */
-        .modal-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.72);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            z-index: 1000;
-            padding: 16px;
-        }
-        .modal-overlay.open {
-            display: flex;
-        }
-        .modal-box {
-            background: #fff;
-            border-radius: 14px;
-            width: 100%;
-            max-width: 960px;
-            max-height: 90vh;
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
-            display: flex;
-            flex-direction: column;
-        }
-        .modal-close {
-            position: absolute;
-            top: 12px;
-            right: 14px;
-            background: rgba(0, 0, 0, 0.65);
-            color: #fff;
-            border: none;
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
             font-size: 1.3rem;
-            cursor: pointer;
-            z-index: 10;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .modal-body {
-            display: grid;
-            grid-template-columns: 1.15fr 1fr;
-            height: 100%;
-            max-height: 90vh;
-        }
-        .modal-carousel {
-            position: relative;
-            background: #f3f1ed;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            height: 100%;
-            min-height: 460px;
-            max-height: 90vh;
-            overflow: hidden;
-        }
-        .modal-carousel img {
-            width: 100%;
-            height: 100%;
-            max-height: 86vh;
-            object-fit: contain;
-            display: block;
-        }
-        .modal-details {
-            padding: 24px 26px;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-        }
-        .modal-title {
-            font-size: 1.35rem;
             color: var(--dark);
             margin-bottom: 6px;
         }
+
         .modal-desc {
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             color: #555;
             margin-bottom: 12px;
-            line-height: 1.5;
         }
 
-        /* Adaptation mobile */
+        .modal-price {
+            font-size: 1.45rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 11px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.83rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: #333;
+        }
+
+        .form-group select, .form-group input {
+            width: 100%;
+            padding: 9px 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 0.92rem;
+            background: #fff;
+        }
+
+        .measure-box {
+            background: #fdf8eb;
+            border: 1px solid #e6d29c;
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 11px;
+            display: none;
+        }
+
+        .btn-whatsapp {
+            margin-top: 8px;
+            background: var(--whatsapp);
+            color: #fff;
+            border: none;
+            padding: 13px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+        }
+        .btn-whatsapp:hover { background: #1ebe57; }
+        .guarantees { background: #fff; margin-top: 35px; padding: 24px; border-radius: 12px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .guarantee-item h4 { color: var(--primary); margin-bottom: 5px; }
+        .guarantee-item p { font-size: 0.85rem; color: #666; }
+        footer { text-align: center; padding: 22px; color: #777; font-size: 0.85rem; margin-top: 25px; }
+
         @media (max-width: 768px) {
-            .modal-box {
-                max-height: 92vh;
-            }
-            .modal-body {
-                grid-template-columns: 1fr;
-                overflow-y: auto;
-            }
-            .modal-carousel {
-                min-height: 290px;
-                height: 290px;
-            }
-            .modal-carousel img {
-                max-height: 290px;
-            }
-            .modal-details {
-                padding: 18px;
-                overflow-y: visible;
-            }
-        }
-                .modal-box {
-            max-width: 920px !important;
-            height: 82vh !important;
-            max-height: 620px !important;
-        }
-                #modalContent {
-            display: grid !important;
-            grid-template-columns: 1.1fr 1fr !important;
-            height: 100% !important;
-            overflow: hidden !important;
-        }
-        @media (max-width: 768px) {
-            #modalContent {
-                grid-template-columns: 1fr !important;
-                overflow-y: auto !important;
-        }
-        .modal-carousel {
-            height: 100% !important;
-            min-height: 0 !important;
-            max-height: 100% !important;
-            background: #f3f1ed !important;
-        }
-        .modal-carousel img {
-            width: 100% !important;
-            height: 100% !important;
-            max-height: 100% !important;
-            object-fit: contain !important;
-        }
-        @media (max-width: 768px) {
-            .modal-box { height: 90vh !important; max-height: none !important; }
-            .modal-body { grid-template-columns: 1fr !important; overflow-y: auto !important; }
-            .modal-carousel { height: 280px !important; }
+            .products-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+            .card-img-wrap { height: 210px; }
+            .modal-box { height: 90vh; max-height: none; }
+            .modal-body { grid-template-columns: 1fr; overflow-y: auto; }
+            .modal-carousel { height: 280px; }
+            .modal-details { overflow-y: visible; padding: 16px; }
         }
     </style>
 </head>
 <body>
     <div class="top-bar">Livraison &amp; prise de mesures &agrave; domicile &agrave; <span>Yaound&eacute;, Douala</span> et partout au Cameroun !</div>
-    <header style="background: linear-gradient(135deg, #240b11 0%, #4a121d 50%, #240b11 100%); padding: 22px 20px; text-align: center; border-bottom: 2px solid #d4af37;">
-        <svg width="78" height="78" viewBox="0 0 120 120" fill="none" xmlns="http://w3.org" style="display: block; margin: 0 auto 10px;">
+
+    <header>
+        <svg width="74" height="74" viewBox="0 0 120 120" fill="none" xmlns="http://w3.org" style="display: block; margin: 0 auto 8px;">
             <circle cx="60" cy="60" r="52" stroke="#d4af37" stroke-width="2" stroke-opacity="0.85"/>
             <circle cx="60" cy="60" r="46" stroke="#f5d77f" stroke-width="0.8" stroke-dasharray="4 3"/>
             <path d="M26 78C38 92 78 90 92 64C102 45 84 25 60 28" stroke="#f5d77f" stroke-width="1.8" stroke-linecap="round"/>
@@ -589,13 +427,10 @@
             <polygon points="73,60 68,56 63,60 68,64" fill="#f5d77f"/>
             <line x1="34" y1="86" x2="88" y2="32" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.75" stroke-linecap="round"/>
         </svg>
-        <h1 style="color: #d4af37; font-family: Georgia, 'Times New Roman', serif; font-size: 1.95rem; font-weight: normal; letter-spacing: 7px; text-transform: uppercase; margin: 0; display: flex; align-items: center; justify-content: center; gap: 14px;">
-            <span style="height: 1px; width: 32px; background: linear-gradient(90deg, transparent, #d4af37); display: inline-block;"></span>
-            ELEGANTIA
-            <span style="height: 1px; width: 32px; background: linear-gradient(270deg, transparent, #d4af37); display: inline-block;"></span>
-        </h1>
-        <p style="color: #f5e6c4; font-size: 0.82rem; letter-spacing: 3px; text-transform: uppercase; margin-top: 6px; font-weight: 300;">Votre style &agrave; vos mesures</p>
+        <h1 class="brand-title"><span class="brand-line"></span>ELEGANTIA<span class="brand-line"></span></h1>
+        <p class="brand-sub">Votre style &agrave; vos mesures</p>
     </header>
+
     <section class="hero">
         <h2>L'&Eacute;l&eacute;gance Traditionnelle en Famille</h2>
         <p>Des finitions brod&eacute;es d'exception en tissu premium. Disponible en stock ou confectionn&eacute; &agrave; vos mesures.</p>
@@ -605,12 +440,14 @@
             <span class="badge">Paiement MoMo / OM / Livraison</span>
         </div>
     </section>
+
     <div class="filters">
         <button class="filter-btn active" onclick="filterProducts('all', this)">Tout voir</button>
         <button class="filter-btn" onclick="filterProducts('famille', this)">Packs Famille &amp; Duos</button>
         <button class="filter-btn" onclick="filterProducts('homme', this)">Tenues Hommes</button>
         <button class="filter-btn" onclick="filterProducts('femme', this)">Tenues Femmes</button>
     </div>
+
     <div class="container">
         <div class="products-grid" id="catalog"></div>
         <div class="guarantees">
@@ -619,13 +456,16 @@
             <div class="guarantee-item"><h4>Finitions Garanties</h4><p>Tissus s&eacute;lectionn&eacute;s avec soin et broderies r&eacute;sistantes.</p></div>
         </div>
     </div>
+
     <div class="modal-overlay" id="productModal" onclick="closeModalOutside(event)">
         <div class="modal-box">
             <button class="modal-close" onclick="closeModal()">&times;</button>
             <div class="modal-body" id="modalContent"></div>
         </div>
     </div>
+
     <footer>&copy; 2026 ELEGANTIA - Tous droits r&eacute;serv&eacute;s. WhatsApp : +237 691 12 04 67 / +237 670 92 11 39</footer>
+
     <script>
         const WHATSAPP_NUMBER = "237691120467";
         let PRODUITS = [];
@@ -664,7 +504,7 @@
             });
         }
 
-                function openModal(prodId) {
+        function openModal(prodId) {
             currentModalProd = PRODUITS.find(p => p.id === prodId);
             if (!currentModalProd) return;
             modalPhotoIdx = 0;
@@ -680,26 +520,26 @@
                     <div class="photo-counter" id="modalCounter">1 / ${p.photos.length}</div>` : ''}
                 </div>
                 <div class="modal-details">
-                    <span class="tag-stock">Prêt-à-porter & Sur mesure</span>
+                    <span class="tag-stock">Pr&ecirc;t-&agrave;-porter &amp; Sur mesure</span>
                     <h3 class="modal-title">${p.titre}</h3>
                     <p class="modal-desc">${p.description}</p>
                     <div class="modal-price" id="modalPrice">${firstPrice} FCFA</div>
                     <div class="form-group"><label>1. Choisissez votre formule :</label><select id="modalPack" onchange="updateModalPrice()">${opts}</select></div>
                     <div class="form-group"><label>2. Type de commande :</label>
                         <select id="modalType" onchange="toggleModalMeasure()">
-                            <option value="Prêt-à-porter (Stock immédiat)">Prêt-à-porter (Stock immédiat)</option>
+                            <option value="Pret-a-porter (Stock immediat)">Pr&ecirc;t-&agrave;-porter (Stock imm&eacute;diat)</option>
                             <option value="Confection Sur Mesure">Confection Sur Mesure</option>
                         </select>
                     </div>
                     <div class="measure-box" id="modalMeasureBox"><label>Prise de mesures :</label>
                         <select id="modalMeasure">
-                            <option value="Prise de mesures à domicile">Prise de mesures à domicile</option>
-                            <option value="Sur rendez-vous à l'endroit de mon choix">Sur rendez-vous à l'endroit de mon choix</option>
-                            <option value="En atelier ou via WhatsApp">En atelier ou guidée sur WhatsApp</option>
+                            <option value="Prise de mesures a domicile">Prise de mesures &agrave; domicile</option>
+                            <option value="Sur rendez-vous a l'endroit de mon choix">Sur rendez-vous &agrave; l'endroit de mon choix</option>
+                            <option value="En atelier ou via WhatsApp">En atelier ou guid&eacute;e sur WhatsApp</option>
                         </select>
                     </div>
-                    <div class="form-group"><label>3. Taille(s) ou précisions :</label><input type="text" id="modalSize" placeholder="Ex: Homme XL, Femme L..."></div>
-                    <div class="form-group"><label>4. Ville / Quartier :</label><input type="text" id="modalCity" placeholder="Ex: Yaoundé - Bastos"></div>
+                    <div class="form-group"><label>3. Taille(s) ou pr&eacute;cisions :</label><input type="text" id="modalSize" placeholder="Ex: Homme XL, Femme L..."></div>
+                    <div class="form-group"><label>4. Ville / Quartier :</label><input type="text" id="modalCity" placeholder="Ex: Yaound&eacute; - Bastos"></div>
                     <button class="btn-whatsapp" onclick="orderWhatsApp()">Commander sur WhatsApp</button>
                 </div>`;
             document.getElementById("productModal").classList.add("open");
@@ -707,30 +547,25 @@
 
         function closeModal() { document.getElementById("productModal").classList.remove("open"); }
         function closeModalOutside(e) { if (e.target.id === "productModal") closeModal(); }
-
         function changeModalPhoto(dir) {
             const total = currentModalProd.photos.length;
             modalPhotoIdx = (modalPhotoIdx + dir + total) % total;
             document.getElementById("modalImg").src = currentModalProd.photos[modalPhotoIdx];
             document.getElementById("modalCounter").innerText = `${modalPhotoIdx + 1} / ${total}`;
         }
-
         function updateModalPrice() {
             const val = document.getElementById("modalPack").value;
             document.getElementById("modalPrice").innerText = parseInt(val).toLocaleString('fr-FR') + " FCFA";
         }
-
         function toggleModalMeasure() {
             const isMesure = document.getElementById("modalType").value === "Confection Sur Mesure";
             document.getElementById("modalMeasureBox").style.display = isMesure ? "block" : "none";
         }
-
         function filterProducts(cat, btn) {
             document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
             renderCatalog(cat);
         }
-
         function orderWhatsApp() {
             const pack = document.getElementById("modalPack");
             const label = pack.options[pack.selectedIndex].getAttribute("data-label");
@@ -743,34 +578,13 @@
             const msg = `Bonjour ELEGANTIA ! Je souhaite commander :\n\nModele : ${currentModalProd.titre}\nFormule : ${label}\nOption : ${type}\n${mLine}Tailles : ${size}\nLieu : ${city}\nTotal : ${price} FCFA`;
             window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg), '_blank');
         }
-
         if (window.netlifyIdentity) {
             window.netlifyIdentity.on("init", u => {
                 if (!u) window.netlifyIdentity.on("login", () => { document.location.href = "/admin/"; });
             });
         }
-
         loadProducts();
-    </script>
-        <script>
-        (function() {
-            const box = document.querySelector(".modal-box");
-            const content = document.getElementById("modalContent");
-            function adapterModePaysage() {
-                if (window.innerWidth > 768) {
-                    box.style.cssText = "max-width: 920px; width: 92%; height: 84vh; max-height: 620px; border-radius: 14px; overflow: hidden; background: #fff; position: relative;";
-                    content.style.cssText = "display: grid; grid-template-columns: 1.1fr 1fr; height: 100%; overflow: hidden;";
-                    const car = content.querySelector(".modal-carousel");
-                    const img = document.getElementById("modalImg");
-                    const det = content.querySelector(".modal-details");
-                    if (car) car.style.cssText = "height: 100%; min-height: 0; background: #f3f1ed; display: flex; align-items: center; justify-content: center; position: relative;";
-                    if (img) img.style.cssText = "width: 100%; height: 100%; max-height: 82vh; object-fit: contain;";
-                    if (det) det.style.cssText = "padding: 22px; overflow-y: auto; height: 100%;";
-                }
-            }
-            new MutationObserver(adapterModePaysage).observe(content, { childList: true });
-            window.addEventListener("resize", adapterModePaysage);
-        })();
     </script>
 </body>
 </html>
+
