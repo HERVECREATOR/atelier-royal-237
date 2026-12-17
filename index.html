@@ -658,7 +658,7 @@
             });
         }
 
-        function openModal(prodId) {
+                function openModal(prodId) {
             currentModalProd = PRODUITS.find(p => p.id === prodId);
             if (!currentModalProd) return;
             modalPhotoIdx = 0;
@@ -674,32 +674,26 @@
                     <div class="photo-counter" id="modalCounter">1 / ${p.photos.length}</div>` : ''}
                 </div>
                 <div class="modal-details">
-                    <span class="tag-stock">Pr&ecirc;t-&agrave;-porter &amp; Sur mesure</span>
+                    <span class="tag-stock">Prêt-à-porter & Sur mesure</span>
                     <h3 class="modal-title">${p.titre}</h3>
                     <p class="modal-desc">${p.description}</p>
                     <div class="modal-price" id="modalPrice">${firstPrice} FCFA</div>
                     <div class="form-group"><label>1. Choisissez votre formule :</label><select id="modalPack" onchange="updateModalPrice()">${opts}</select></div>
                     <div class="form-group"><label>2. Type de commande :</label>
                         <select id="modalType" onchange="toggleModalMeasure()">
-                            <option value="Pret-a-porter (Stock immediat)">Pr&ecirc;t-&agrave;-porter (Stock imm&eacute;diat)</option>
+                            <option value="Prêt-à-porter (Stock immédiat)">Prêt-à-porter (Stock immédiat)</option>
                             <option value="Confection Sur Mesure">Confection Sur Mesure</option>
                         </select>
                     </div>
                     <div class="measure-box" id="modalMeasureBox"><label>Prise de mesures :</label>
                         <select id="modalMeasure">
-                            <option value="Prise de mesures a domicile">Prise de mesures &agrave; domicile</option>
-                            <option value="Sur rendez-vous a l'endroit de mon choix">Sur rendez-vous &agrave; l'endroit de mon choix</option>
-                            <option value="En atelier ou via WhatsApp">En atelier ou guid&eacute;e sur WhatsApp</option>
+                            <option value="Prise de mesures à domicile">Prise de mesures à domicile</option>
+                            <option value="Sur rendez-vous à l'endroit de mon choix">Sur rendez-vous à l'endroit de mon choix</option>
+                            <option value="En atelier ou via WhatsApp">En atelier ou guidée sur WhatsApp</option>
                         </select>
                     </div>
-                    <div class="form-group">
-                        <label>3. Taille(s) ou pr&eacute;cisions :</label>
-                        <input type="text" id="modalSize" placeholder="Ex: Homme XL, Femme L, Enfant 4 ans...">
-                    </div>
-                    <div class="form-group">
-                        <label>4. Ville / Quartier :</label>
-                        <input type="text" id="modalCity" placeholder="Ex: Yaound&eacute; - Bastos">
-                    </div>
+                    <div class="form-group"><label>3. Taille(s) ou précisions :</label><input type="text" id="modalSize" placeholder="Ex: Homme XL, Femme L..."></div>
+                    <div class="form-group"><label>4. Ville / Quartier :</label><input type="text" id="modalCity" placeholder="Ex: Yaoundé - Bastos"></div>
                     <button class="btn-whatsapp" onclick="orderWhatsApp()">Commander sur WhatsApp</button>
                 </div>`;
             document.getElementById("productModal").classList.add("open");
