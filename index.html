@@ -3,14 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ELEGANTIA - Tenues Traditionnelles & Packs Famille</title>
-    <!-- Script obligatoire pour l'espace administrateur Netlify (/admin) -->
-    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+    <title>ELEGANTIA - Votre style à vos mesures</title>
     <!-- Emplacement pour votre Pixel Facebook ou TikTok -->
     <style>
         :root {
-            --primary: #5c1926; /* Bordeaux royal */
-            --secondary: #d4af37; /* Doré prestige */
+            --primary: #4a121d;
+            --secondary: #d4af37;
             --dark: #1e1e24;
             --light: #f8f9fa;
             --whatsapp: #25D366;
@@ -26,14 +24,14 @@
         body {
             background-color: var(--light);
             color: var(--dark);
-            line-height: 1.6;
+            line-height: 1.5;
         }
 
         .top-bar {
             background-color: var(--dark);
             color: #fff;
             text-align: center;
-            padding: 8px 10px;
+            padding: 8px 12px;
             font-size: 0.85rem;
         }
 
@@ -43,44 +41,59 @@
         }
 
         header {
-            background-color: #fff;
-            padding: 15px 20px;
+            background: linear-gradient(135deg, #240b11 0%, #4a121d 50%, #240b11 100%);
+            padding: 20px 15px;
             text-align: center;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
-            position: sticky;
-            top: 0;
-            z-index: 100;
+            border-bottom: 2px solid var(--secondary);
         }
 
         header h1 {
-            color: var(--primary);
-            font-size: 1.5rem;
-            letter-spacing: 1px;
+            color: var(--secondary);
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 1.9rem;
+            font-weight: normal;
+            letter-spacing: 6px;
             text-transform: uppercase;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+        }
+
+        .line-deco {
+            height: 1px;
+            width: 32px;
+            background: var(--secondary);
+            display: inline-block;
         }
 
         header p {
-            font-size: 0.85rem;
-            color: #666;
+            color: #f5e6c4;
+            font-size: 0.82rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-top: 6px;
+            font-weight: 300;
         }
 
         .hero {
-            background: linear-gradient(135deg, var(--primary) 0%, #2c0b12 100%);
-            color: white;
+            background: linear-gradient(135deg, var(--primary) 0%, #24080e 100%);
+            color: #fff;
             text-align: center;
-            padding: 30px 20px;
+            padding: 28px 20px;
         }
 
         .hero h2 {
-            font-size: 1.7rem;
+            font-size: 1.55rem;
             margin-bottom: 8px;
         }
 
         .hero p {
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             opacity: 0.9;
-            max-width: 600px;
-            margin: 0 auto 15px;
+            max-width: 620px;
+            margin: 0 auto 14px;
         }
 
         .badges {
@@ -91,11 +104,11 @@
         }
 
         .badge {
-            background: rgba(255,255,255,0.15);
+            background: rgba(255, 255, 255, 0.12);
             border: 1px solid var(--secondary);
             padding: 4px 12px;
             border-radius: 20px;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
         }
 
         .filters {
@@ -103,7 +116,7 @@
             justify-content: center;
             gap: 10px;
             flex-wrap: wrap;
-            margin: 25px auto 10px;
+            margin: 24px auto 12px;
             padding: 0 15px;
         }
 
@@ -112,7 +125,7 @@
             border: 1px solid #ddd;
             padding: 8px 18px;
             border-radius: 25px;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             font-weight: 600;
             cursor: pointer;
             color: var(--dark);
@@ -126,36 +139,150 @@
         }
 
         .container {
-            max-width: 1150px;
-            margin: 20px auto;
+            max-width: 1240px;
+            margin: 15px auto 40px;
             padding: 0 15px;
         }
 
-         .products-grid {
+        /* GRILLE CATALOGUE MULTI-COLONNES */
+        .products-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(320px, 380px));
-            justify-content: center;
-            gap: 25px;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
         }
 
         .product-card {
             background: #fff;
             border-radius: 12px;
             overflow: hidden;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
             display: flex;
             flex-direction: column;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
         }
 
-        .carousel {
-            position: relative;
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+        }
+
+        .card-img-wrap {
             width: 100%;
-            height: 460px;
-            background-color: #f3f1ed;
+            height: 310px;
+            background: #f3f1ed;
             overflow: hidden;
         }
 
-        .carousel img {
+        .card-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            display: block;
+        }
+
+        .card-mini-info {
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .card-mini-title {
+            font-size: 1.02rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 4px;
+        }
+
+        .card-mini-price {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .card-mini-desc {
+            font-size: 0.84rem;
+            color: #666;
+            margin-bottom: 12px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .card-mini-cta {
+            margin-top: auto;
+            color: var(--primary);
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* FENETRE DETAILLEE AU CLIC (PAYSAGE SUR PC/TABLETTE, EMPILÉE SUR MOBILE) */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.75);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 15px;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background: #fff;
+            border-radius: 14px;
+            width: 100%;
+            max-width: 940px;
+            height: 85vh;
+            max-height: 640px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(0, 0, 0, 0.7);
+            color: #fff;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            font-size: 1.4rem;
+            line-height: 1;
+            cursor: pointer;
+            z-index: 20;
+        }
+
+        .modal-body {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            width: 100%;
+            height: 100%;
+        }
+
+        .modal-carousel {
+            position: relative;
+            background: #f3f1ed;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .modal-carousel img {
             width: 100%;
             height: 100%;
             object-fit: contain;
@@ -166,7 +293,7 @@
             position: absolute;
             top: 50%;
             transform: translateY(-50%);
-            background: rgba(0, 0, 0, 0.55);
+            background: rgba(0, 0, 0, 0.6);
             color: #fff;
             border: none;
             width: 36px;
@@ -174,13 +301,7 @@
             border-radius: 50%;
             font-size: 1.1rem;
             cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .carousel-btn:hover {
-            background: rgba(0, 0, 0, 0.85);
+            z-index: 10;
         }
 
         .prev-btn { left: 10px; }
@@ -197,11 +318,12 @@
             border-radius: 12px;
         }
 
-        .product-info {
-            padding: 20px;
-            flex-grow: 1;
+        .modal-details {
+            padding: 24px 26px;
+            overflow-y: auto;
             display: flex;
             flex-direction: column;
+            background: #fff;
         }
 
         .tag-stock {
@@ -216,32 +338,32 @@
             width: fit-content;
         }
 
-        .product-title {
-            font-size: 1.25rem;
+        .modal-title {
+            font-size: 1.3rem;
             color: var(--dark);
             margin-bottom: 6px;
         }
 
-        .product-desc {
-            font-size: 0.9rem;
+        .modal-desc {
+            font-size: 0.88rem;
             color: #555;
             margin-bottom: 12px;
         }
 
-        .price-display {
+        .modal-price {
             font-size: 1.45rem;
             font-weight: bold;
             color: var(--primary);
-            margin-bottom: 15px;
+            margin-bottom: 14px;
         }
 
         .form-group {
-            margin-bottom: 12px;
+            margin-bottom: 11px;
         }
 
         .form-group label {
             display: block;
-            font-size: 0.85rem;
+            font-size: 0.83rem;
             font-weight: 600;
             margin-bottom: 4px;
             color: #333;
@@ -249,295 +371,310 @@
 
         .form-group select, .form-group input {
             width: 100%;
-            padding: 10px;
+            padding: 9px 10px;
             border: 1px solid #ccc;
             border-radius: 6px;
-            font-size: 0.95rem;
-            background-color: #fff;
+            font-size: 0.92rem;
+            background: #fff;
         }
 
         .measure-box {
-            background-color: #fdf8eb;
+            background: #fdf8eb;
             border: 1px solid #e6d29c;
             padding: 10px;
             border-radius: 6px;
-            margin-bottom: 12px;
+            margin-bottom: 11px;
             display: none;
         }
 
         .btn-whatsapp {
-            margin-top: auto;
-            background-color: var(--whatsapp);
+            margin-top: 8px;
+            background: var(--whatsapp);
             color: #fff;
             border: none;
-            padding: 14px;
+            padding: 13px;
             border-radius: 8px;
             font-size: 1rem;
             font-weight: bold;
             cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
             width: 100%;
         }
+        .btn-whatsapp:hover { background: #1ebe57; }
+        .guarantees { background: #fff; margin-top: 35px; padding: 24px; border-radius: 12px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .guarantee-item h4 { color: var(--primary); margin-bottom: 5px; }
+        .guarantee-item p { font-size: 0.85rem; color: #666; }
+        footer { text-align: center; padding: 22px; color: #777; font-size: 0.85rem; margin-top: 25px; }
 
-        .btn-whatsapp:hover {
-            background-color: #1ebe57;
+        @media (max-width: 768px) {
+            .products-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+            .card-img-wrap { height: 210px; }
+            .modal-box { height: 90vh; max-height: none; }
+            .modal-body { grid-template-columns: 1fr; overflow-y: auto; }
+            .modal-carousel { height: 280px; }
+            .modal-details { overflow-y: visible; padding: 16px; }
+        }
+                /* Correction définitive PC (paysage) & Mobile (sans superposition) */
+        .modal-overlay {
+            position: fixed !important;
+            inset: 0 !important;
+            background: rgba(0, 0, 0, 0.78) !important;
+            display: none !important;
+            align-items: center !important;
+            justify-content: center !important;
+            z-index: 9999 !important;
+            padding: 15px !important;
+        }
+        .modal-overlay.open {
+            display: flex !important;
+        }
+        .modal-box {
+            background: #ffffff !important;
+            border-radius: 14px !important;
+            width: 100% !important;
+            max-width: 940px !important;
+            height: 85vh !important;
+            max-height: 640px !important;
+            position: relative !important;
+            overflow: hidden !important;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4) !important;
+        }
+        .modal-close {
+            position: absolute !important;
+            top: 12px !important;
+            right: 12px !important;
+            background: rgba(0, 0, 0, 0.7) !important;
+            color: #fff !important;
+            border: none !important;
+            width: 36px !important;
+            height: 36px !important;
+            border-radius: 50% !important;
+            font-size: 1.4rem !important;
+            cursor: pointer !important;
+            z-index: 20 !important;
+        }
+        .modal-body {
+            display: grid !important;
+            grid-template-columns: 1.1fr 1fr !important;
+            width: 100% !important;
+            height: 100% !important;
+        }
+        .modal-carousel {
+            position: relative !important;
+            width: 100% !important;
+            height: 100% !important;
+            background: #f3f1ed !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            overflow: hidden !important;
+        }
+        .modal-carousel img {
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: contain !important;
+            display: block !important;
+        }
+        .modal-details {
+            padding: 24px !important;
+            overflow-y: auto !important;
+            background: #ffffff !important;
+            height: 100% !important;
         }
 
-        .guarantees {
-            background: #fff;
-            margin-top: 40px;
-            padding: 25px;
-            border-radius: 12px;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 20px;
-            text-align: center;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-        }
-
-        .guarantee-item h4 {
-            color: var(--primary);
-            margin-bottom: 5px;
-        }
-
-        .guarantee-item p {
-            font-size: 0.85rem;
-            color: #666;
-        }
-
-        footer {
-            text-align: center;
-            padding: 25px;
-            color: #777;
-            font-size: 0.85rem;
-            margin-top: 30px;
+        /* Version Téléphone : image en haut, texte en dessous */
+        @media (max-width: 768px) {
+            .modal-box {
+                height: 92vh !important;
+                max-height: none !important;
+            }
+            .modal-body {
+                display: flex !important;
+                flex-direction: column !important;
+                overflow-y: auto !important;
+            }
+            .modal-carousel {
+                height: 290px !important;
+                min-height: 290px !important;
+                flex-shrink: 0 !important;
+            }
+            .modal-details {
+                height: auto !important;
+                overflow-y: visible !important;
+                padding: 18px !important;
+            }
         }
     </style>
 </head>
 <body>
+    <div class="top-bar">Livraison &amp; prise de mesures &agrave; domicile &agrave; <span>Yaound&eacute;, Douala</span> et partout au Cameroun !</div>
 
-    <div class="top-bar">
-        🚚 Livraison & prise de mesures à domicile à <span>Yaoundé, Douala</span> et expédition partout au Cameroun !
-    </div>
+    <header>
+        <svg width="74" height="74" viewBox="0 0 120 120" fill="none" xmlns="http://w3.org" style="display: block; margin: 0 auto 8px;">
+            <circle cx="60" cy="60" r="52" stroke="#d4af37" stroke-width="2" stroke-opacity="0.85"/>
+            <circle cx="60" cy="60" r="46" stroke="#f5d77f" stroke-width="0.8" stroke-dasharray="4 3"/>
+            <path d="M26 78C38 92 78 90 92 64C102 45 84 25 60 28" stroke="#f5d77f" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M74 38H46V82H75M46 60H69" stroke="#d4af37" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <polygon points="73,60 68,56 63,60 68,64" fill="#f5d77f"/>
+            <line x1="34" y1="86" x2="88" y2="32" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.75" stroke-linecap="round"/>
+        </svg>
+        <h1 class="brand-title"><span class="brand-line"></span>ELEGANTIA<span class="brand-line"></span></h1>
+        <p class="brand-sub">Votre style &agrave; vos mesures</p>
+    </header>
 
-    <header style="background: linear-gradient(135deg, #240b11 0%, #4a121d 50%, #240b11 100%); padding: 22px 20px; text-align: center; border-bottom: 2px solid #d4af37;">
-    <!-- Monogramme ELEGANTIA : E entrelacé haute couture & fil d'or -->
-    <svg width="78" height="78" viewBox="0 0 120 120" fill="none" xmlns="http://w3.org" style="display: block; margin: 0 auto 10px;">
-        <!-- Double cercle fin façon maison de couture -->
-        <circle cx="60" cy="60" r="52" stroke="#d4af37" stroke-width="2" stroke-opacity="0.85"/>
-        <circle cx="60" cy="60" r="46" stroke="#f5d77f" stroke-width="0.8" stroke-dasharray="4 3"/>
-        <!-- Courbe fluide du fil doré -->
-        <path d="M26 78C38 92 78 90 92 64C102 45 84 25 60 28" stroke="#f5d77f" stroke-width="1.8" stroke-linecap="round"/>
-        <!-- Lettre E calligraphique stylisée -->
-        <path d="M74 38H46V82H75M46 60H69" stroke="#d4af37" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <!-- Petit losange sur la barre centrale du E -->
-        <polygon points="73,60 68,56 63,60 68,64" fill="#f5d77f"/>
-        <!-- Aiguille fine en diagonale -->
-        <line x1="34" y1="86" x2="88" y2="32" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.75" stroke-linecap="round"/>
-    </svg>
-
-    <h1 style="color: #d4af37; font-family: Georgia, 'Times New Roman', serif; font-size: 1.95rem; font-weight: normal; letter-spacing: 7px; text-transform: uppercase; margin: 0; display: flex; align-items: center; justify-content: center; gap: 14px;">
-        <span style="height: 1px; width: 32px; background: linear-gradient(90deg, transparent, #d4af37); display: inline-block;"></span>
-        ELEGANTIA
-        <span style="height: 1px; width: 32px; background: linear-gradient(270deg, transparent, #d4af37); display: inline-block;"></span>
-    </h1>
-    <p style="color: #f5e6c4; font-size: 0.82rem; letter-spacing: 3px; text-transform: uppercase; margin-top: 6px; font-weight: 300;">Votre style &agrave; vos mesures</p>
-</header>
-    
     <section class="hero">
-        <h2>L'Élégance Traditionnelle en Famille</h2>
-        <p>Des finitions brodées d'exception en tissu premium. Disponible immédiatement en stock ou confectionné à vos mesures exactes.</p>
+        <h2>L'&Eacute;l&eacute;gance Traditionnelle en Famille</h2>
+        <p>Des finitions brod&eacute;es d'exception en tissu premium. Disponible en stock ou confectionn&eacute; &agrave; vos mesures.</p>
         <div class="badges">
-            <span class="badge">✨ Prêt-à-porter en stock</span>
-            <span class="badge">📏 Mesures à domicile / RDV</span>
-            <span class="badge">💳 Paiement MoMo / OM / Livraison</span>
+            <span class="badge">Pr&ecirc;t-&agrave;-porter en stock</span>
+            <span class="badge">Mesures &agrave; domicile / RDV</span>
+            <span class="badge">Paiement MoMo / OM / Livraison</span>
         </div>
     </section>
 
     <div class="filters">
         <button class="filter-btn active" onclick="filterProducts('all', this)">Tout voir</button>
-        <button class="filter-btn" onclick="filterProducts('famille', this)">Packs Famille & Duos</button>
+        <button class="filter-btn" onclick="filterProducts('famille', this)">Packs Famille &amp; Duos</button>
         <button class="filter-btn" onclick="filterProducts('homme', this)">Tenues Hommes</button>
         <button class="filter-btn" onclick="filterProducts('femme', this)">Tenues Femmes</button>
     </div>
 
     <div class="container">
         <div class="products-grid" id="catalog"></div>
-
         <div class="guarantees">
-            <div class="guarantee-item">
-                <h4>🏠 Mesures à domicile ou sur RDV</h4>
-                <p>Notre tailleur se déplace chez vous, à votre bureau ou à l'endroit de votre choix pour prendre vos mesures.</p>
-            </div>
-            <div class="guarantee-item">
-                <h4>💳 Paiement Sécurisé</h4>
-                <p>MTN Mobile Money, Orange Money ou paiement cash à la livraison (selon ville).</p>
-            </div>
-            <div class="guarantee-item">
-                <h4>✂️ Finitions Garanties</h4>
-                <p>Tissus sélectionnés avec soin et broderies résistantes au lavage.</p>
-            </div>
-        </div>    <footer>
-        &copy; 2026 ELEGANTIA  - Tous droits réservés. Contact WhatsApp : +237 691 12 04 67 / +237 670 92 11 39
-    </footer>
+            <div class="guarantee-item"><h4>Mesures &agrave; domicile ou sur RDV</h4><p>Notre tailleur se d&eacute;place chez vous ou &agrave; l'endroit de votre choix.</p></div>
+            <div class="guarantee-item"><h4>Paiement S&eacute;curis&eacute;</h4><p>MTN Mobile Money, Orange Money ou paiement &agrave; la livraison.</p></div>
+            <div class="guarantee-item"><h4>Finitions Garanties</h4><p>Tissus s&eacute;lectionn&eacute;s avec soin et broderies r&eacute;sistantes.</p></div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="productModal" onclick="closeModalOutside(event)">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <div class="modal-body" id="modalContent"></div>
+        </div>
+    </div>
+
+    <footer>&copy; 2026 ELEGANTIA - Tous droits r&eacute;serv&eacute;s. WhatsApp : +237 691 12 04 67 / +237 670 92 11 39</footer>
 
     <script>
         const WHATSAPP_NUMBER = "237691120467";
         let PRODUITS = [];
-        const currentPhotoIndex = {};
+        let modalPhotoIdx = 0;
+        let currentModalProd = null;
 
         async function loadProducts() {
             try {
-                const response = await fetch('produits.json');
-                const data = await response.json();
-                PRODUITS = data.items.map((item, index) => ({
-                    id: "prod" + (index + 1),
-                    ...item
-                }));
+                const res = await fetch('produits.json');
+                const data = await res.json();
+                PRODUITS = data.items.map((item, idx) => ({ id: "prod" + (idx + 1), ...item }));
                 renderCatalog();
-            } catch (error) {
-                document.getElementById("catalog").innerHTML = "<p style='text-align:center; padding: 30px; color: #555;'>Aucun modele publie pour le moment.</p>";
+            } catch (e) {
+                document.getElementById("catalog").innerHTML = "<p style='text-align:center; padding:30px;'>Aucun mod&egrave;le publi&eacute;.</p>";
             }
         }
 
         function renderCatalog(filter = "all") {
             const catalog = document.getElementById("catalog");
             catalog.innerHTML = "";
-            const filtered = filter === "all" ? PRODUITS : PRODUITS.filter(p => p.categorie === filter);
-
-            filtered.forEach(prod => {
-                currentPhotoIndex[prod.id] = 0;
-                const firstFormula = prod.formules[0];
-                const initialPrice = firstFormula ? firstFormula.prix.toLocaleString('fr-FR') : "30 000";
-                const hasMultiplePhotos = prod.photos && prod.photos.length > 1;
-                const firstPhoto = (prod.photos && prod.photos[0]) ? prod.photos[0] : "";
-
-                let optionsHtml = (prod.formules || []).map(f => 
-                    `<option value="${f.prix}" data-label="${f.label}">${f.label} (${f.prix.toLocaleString('fr-FR')} FCFA)</option>`
-                ).join("");
-
-                const card = `
-                    <div class="product-card" id="${prod.id}">
-                        <div class="carousel">
-                            <img id="img-${prod.id}" src="${firstPhoto}" alt="${prod.titre}">
-                            ${hasMultiplePhotos ? `
-                                <button class="carousel-btn prev-btn" onclick="changePhoto('${prod.id}', -1)">&#10094;</button>
-                                <button class="carousel-btn next-btn" onclick="changePhoto('${prod.id}', 1)">&#10095;</button>
-                                <div class="photo-counter" id="counter-${prod.id}">1 / ${prod.photos.length}</div>
-                            ` : ''}
+            const list = filter === "all" ? PRODUITS : PRODUITS.filter(p => p.categorie === filter);
+            list.forEach(prod => {
+                const firstFormula = prod.formules && prod.formules[0];
+                const priceTxt = firstFormula ? firstFormula.prix.toLocaleString('fr-FR') + " FCFA" : "30 000 FCFA";
+                const photo = (prod.photos && prod.photos[0]) ? prod.photos[0] : "";
+                catalog.innerHTML += `
+                    <div class="product-card" onclick="openModal('${prod.id}')">
+                        <div class="card-img-wrap"><img src="${photo}" alt="${prod.titre}"></div>
+                        <div class="card-mini-info">
+                            <div class="card-mini-title">${prod.titre}</div>
+                            <div class="card-mini-price">D&egrave;s ${priceTxt}</div>
+                            <div class="card-mini-desc">${prod.description}</div>
+                            <span class="card-mini-cta">Voir d&eacute;tails &amp; commander &rarr;</span>
                         </div>
-                        <div class="product-info">
-                            <span class="tag-stock">Pret-a-porter & Sur mesure</span>
-                            <h3 class="product-title">${prod.titre}</h3>
-                            <p class="product-desc">${prod.description}</p>
-                            <div class="price-display" id="price-${prod.id}">${initialPrice} FCFA</div>
+                    </div>`;
+            });
+        }
 
-                            <div class="form-group">
-                                <label>1. Choisissez votre formule :</label>
-                                <select id="pack-${prod.id}" onchange="updatePrice('${prod.id}')">${optionsHtml}</select>
-                            </div>
-
-                            <div class="form-group">
-                                <label>2. Type de commande :</label>
-                                <select id="type-${prod.id}" onchange="toggleMeasureOption('${prod.id}')">
-                                    <option value="Pret-a-porter (Stock immediat)">Pret-a-porter (Stock immediat)</option>
-                                    <option value="Confection Sur Mesure">Confection Sur Mesure</option>
-                                </select>
-                            </div>
-
-                            <div class="measure-box" id="measure-box-${prod.id}">
-                                <label>Option de prise de mesures :</label>
-                                <select id="measure-method-${prod.id}">
-                                    <option value="Prise de mesures a domicile">Prise de mesures a domicile</option>
-                                    <option value="Sur rendez-vous a l'endroit de mon choix">Sur rendez-vous a l'endroit de mon choix</option>
-                                    <option value="En atelier ou guidee par video WhatsApp">En atelier ou guidee par video WhatsApp</option>
-                                </select>
-                            </div>
-
-                            <div class="form-group">
-                                <label>3. Taille(s) ou precisions :</label>
-                                <input type="text" id="size-${prod.id}" placeholder="Ex: Homme XL, Femme L, Enfant 4 ans...">
-                            </div>
-
-                            <div class="form-group">
-                                <label>4. Ville / Quartier (Livraison ou RDV mesures) :</label>
-                                <input type="text" id="city-${prod.id}" placeholder="Ex: Yaounde - Bastos">
-                            </div>
-
-                            <button class="btn-whatsapp" onclick="orderWhatsApp('${prod.titre.replace(/'/g, "\\'")}', '${prod.id}')">
-                                Commander sur WhatsApp
-                            </button>
-                        </div>
+        function openModal(prodId) {
+            currentModalProd = PRODUITS.find(p => p.id === prodId);
+            if (!currentModalProd) return;
+            modalPhotoIdx = 0;
+            const p = currentModalProd;
+            const firstPrice = p.formules[0].prix.toLocaleString('fr-FR');
+            const multi = p.photos.length > 1;
+            const opts = p.formules.map(f => `<option value="${f.prix}" data-label="${f.label}">${f.label} (${f.prix.toLocaleString('fr-FR')} FCFA)</option>`).join("");
+            document.getElementById("modalContent").innerHTML = `
+                <div class="modal-carousel">
+                    <img id="modalImg" src="${p.photos[0]}" alt="${p.titre}">
+                    ${multi ? `<button class="carousel-btn prev-btn" onclick="changeModalPhoto(-1)">&#10094;</button>
+                    <button class="carousel-btn next-btn" onclick="changeModalPhoto(1)">&#10095;</button>
+                    <div class="photo-counter" id="modalCounter">1 / ${p.photos.length}</div>` : ''}
+                </div>
+                <div class="modal-details">
+                    <span class="tag-stock">Pr&ecirc;t-&agrave;-porter &amp; Sur mesure</span>
+                    <h3 class="modal-title">${p.titre}</h3>
+                    <p class="modal-desc">${p.description}</p>
+                    <div class="modal-price" id="modalPrice">${firstPrice} FCFA</div>
+                    <div class="form-group"><label>1. Choisissez votre formule :</label><select id="modalPack" onchange="updateModalPrice()">${opts}</select></div>
+                    <div class="form-group"><label>2. Type de commande :</label>
+                        <select id="modalType" onchange="toggleModalMeasure()">
+                            <option value="Pret-a-porter (Stock immediat)">Pr&ecirc;t-&agrave;-porter (Stock imm&eacute;diat)</option>
+                            <option value="Confection Sur Mesure">Confection Sur Mesure</option>
+                        </select>
                     </div>
-                `;
-                catalog.innerHTML += card;
-            });
+                    <div class="measure-box" id="modalMeasureBox"><label>Prise de mesures :</label>
+                        <select id="modalMeasure">
+                            <option value="Prise de mesures a domicile">Prise de mesures &agrave; domicile</option>
+                            <option value="Sur rendez-vous a l'endroit de mon choix">Sur rendez-vous &agrave; l'endroit de mon choix</option>
+                            <option value="En atelier ou via WhatsApp">En atelier ou guid&eacute;e sur WhatsApp</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><label>3. Taille(s) ou pr&eacute;cisions :</label><input type="text" id="modalSize" placeholder="Ex: Homme XL, Femme L..."></div>
+                    <div class="form-group"><label>4. Ville / Quartier :</label><input type="text" id="modalCity" placeholder="Ex: Yaound&eacute; - Bastos"></div>
+                    <button class="btn-whatsapp" onclick="orderWhatsApp()">Commander sur WhatsApp</button>
+                </div>`;
+            document.getElementById("productModal").classList.add("open");
         }
 
-        function toggleMeasureOption(prodId) {
-            const typeValue = document.getElementById('type-' + prodId).value;
-            document.getElementById('measure-box-' + prodId).style.display = (typeValue === "Confection Sur Mesure") ? "block" : "none";
+        function closeModal() { document.getElementById("productModal").classList.remove("open"); }
+        function closeModalOutside(e) { if (e.target.id === "productModal") closeModal(); }
+        function changeModalPhoto(dir) {
+            const total = currentModalProd.photos.length;
+            modalPhotoIdx = (modalPhotoIdx + dir + total) % total;
+            document.getElementById("modalImg").src = currentModalProd.photos[modalPhotoIdx];
+            document.getElementById("modalCounter").innerText = `${modalPhotoIdx + 1} / ${total}`;
         }
-
-        function changePhoto(prodId, direction) {
-            const prod = PRODUITS.find(p => p.id === prodId);
-            const total = prod.photos.length;
-            currentPhotoIndex[prodId] = (currentPhotoIndex[prodId] + direction + total) % total;
-            const newIdx = currentPhotoIndex[prodId];
-            document.getElementById(`img-${prodId}`).src = prod.photos[newIdx];
-            document.getElementById(`counter-${prodId}`).innerText = `${newIdx + 1} / ${total}`;
+        function updateModalPrice() {
+            const val = document.getElementById("modalPack").value;
+            document.getElementById("modalPrice").innerText = parseInt(val).toLocaleString('fr-FR') + " FCFA";
         }
-
-        function filterProducts(category, btnElement) {
+        function toggleModalMeasure() {
+            const isMesure = document.getElementById("modalType").value === "Confection Sur Mesure";
+            document.getElementById("modalMeasureBox").style.display = isMesure ? "block" : "none";
+        }
+        function filterProducts(cat, btn) {
             document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-            btnElement.classList.add('active');
-            renderCatalog(category);
+            btn.classList.add('active');
+            renderCatalog(cat);
         }
-
-        function updatePrice(prodId) {
-            const select = document.getElementById('pack-' + prodId);
-            document.getElementById('price-' + prodId).innerText = parseInt(select.value).toLocaleString('fr-FR') + " FCFA";
+        function orderWhatsApp() {
+            const pack = document.getElementById("modalPack");
+            const label = pack.options[pack.selectedIndex].getAttribute("data-label");
+            const price = parseInt(pack.value).toLocaleString('fr-FR');
+            const type = document.getElementById("modalType").value;
+            const measure = document.getElementById("modalMeasure").value;
+            const size = document.getElementById("modalSize").value.trim() || "A definir";
+            const city = document.getElementById("modalCity").value.trim() || "Non precisee";
+            const mLine = (type === "Confection Sur Mesure") ? `Prise de mesures : ${measure}\n` : "";
+            const msg = `Bonjour ELEGANTIA ! Je souhaite commander :\n\nModele : ${currentModalProd.titre}\nFormule : ${label}\nOption : ${type}\n${mLine}Tailles : ${size}\nLieu : ${city}\nTotal : ${price} FCFA`;
+            window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg), '_blank');
         }
-
-        function orderWhatsApp(productName, prodId) {
-            const packSelect = document.getElementById('pack-' + prodId);
-            const packLabel = packSelect.options[packSelect.selectedIndex].getAttribute('data-label');
-            const price = parseInt(packSelect.value).toLocaleString('fr-FR');
-            const orderType = document.getElementById('type-' + prodId).value;
-            const measureMethod = document.getElementById('measure-method-' + prodId).value;
-            const size = document.getElementById('size-' + prodId).value.trim() || "A definir ensemble";
-            const city = document.getElementById('city-' + prodId).value.trim() || "Non precisee";
-
-            let measureLine = (orderType === "Confection Sur Mesure") ? `Prise de mesures : ${measureMethod}\n` : "";
-
-            const message = `Bonjour L'Atelier Royal 237 ! Je souhaite passer commande :\n\n` +
-                            `Modele : ${productName}\n` +
-                            `Formule : ${packLabel}\n` +
-                            `Option : ${orderType}\n` +
-                            measureLine +
-                            `Tailles : ${size}\n` +
-                            `Lieu / Quartier : ${city}\n` +
-                            `Total estime : ${price} FCFA\n\n` +
-                            `Comment finaliser le paiement ou le rendez-vous ?`;
-
-            const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
-            window.open(url, '_blank');
-        }
-
         if (window.netlifyIdentity) {
-            window.netlifyIdentity.on("init", user => {
-                if (!user) {
-                    window.netlifyIdentity.on("login", () => {
-                        document.location.href = "/admin/";
-                    });
-                }
+            window.netlifyIdentity.on("init", u => {
+                if (!u) window.netlifyIdentity.on("login", () => { document.location.href = "/admin/"; });
             });
         }
-
         loadProducts();
     </script>
 </body>
+</html>
 
