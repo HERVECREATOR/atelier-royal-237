@@ -188,6 +188,87 @@
         "/images/1000070113.jpg",
         "/images/1000070114.jpg"
       ]
+    },
+    {
+      "formules": [
+        {
+          "prix": 30000,
+          "label": "Ensemble complet (Haut + Pantalon"
+        }
+      ],
+      "titre": "Ensemble Royal Bleu Saphir & Boutons Dorés",
+      "categorie": "homme",
+      "description": "Costume africain moderne à col officier en tissu gabardine bleu roi haute tenue. Sublimé par des boutons bijoux blancs et dorés le long de la patte de boutonnage et sur les rabats de poches inclinés. Coupe structurée et élégante, idéale pour vos cérémonies, mariages et sorties officielles.",
+      "photos": [
+        "/images/image_3031ee20.jpg"
+      ]
+    },
+    {
+      "formules": [
+        {
+          "prix": 30000,
+          "label": "Ensemble complet (Veste + Tunique + Pantalon + Chéchia"
+        }
+      ],
+      "photos": [
+        "/images/image_6e03fb19.jpg"
+      ],
+      "categorie": "homme",
+      "titre": "Ensemble Prestige Mocha & Perlage Doré (3 Pièces)",
+      "description": "• L'alliance du raffinement et de la tradition. Ensemble trois pièces composé d'une veste ouverte ornée de fines lignes perlées dorées en diagonale, d'une tunique longue à col officier, d'un pantalon droit et de sa chéchia assortie. Tombé fluide et finitions de haute couture."
+    },
+    {
+      "formules": [
+        {
+          "prix": 25000,
+          "label": "Ensemble complet (Haut + Pantalon)"
+        }
+      ],
+      "titre": "Ensemble Moderne Bleu Ciel & Plastron à Pompons",
+      "categorie": "homme",
+      "description": "• Tunique manches courtes à col officier en coton stretch bleu ciel frais, rehaussée d'un plastron géométrique noir terminé par quatre pompons artisanaux. Accompagnée de son pantalon assorti à coupe ajustée. Un style contemporain, léger et remarqué.",
+      "photos": [
+        "/images/image_b1184209.jpg"
+      ]
+    },
+    {
+      "formules": [
+        {
+          "prix": 30000,
+          "label": "• Pack Couple Complet (Homme + Femme) — 55000 \t• Tenue Homme seule (Tunique + Pantalon) — 30000 \t• Tenue Femme seule (Haut + Pantalon) — 30000 \t• Pack Famille (Homme + Femme + Enfant) — 70000"
+        }
+      ],
+      "description": "• Affichez votre complicité avec cet ensemble assorti homme et femme en tissu à carreaux bordeaux et noir de qualité supérieure. Tunique manches longues avec poches travaillées pour Monsieur et ensemble tunique manches courtes fluide avec pantalon ajusté pour Madame. Idéal pour vos sorties, dots, célébrations et séances photos.",
+      "titre": "Duo Complicité Bordeaux à Carreaux — Pack Couple",
+      "categorie": "famille"
+    },
+    {
+      "formules": [
+        {
+          "prix": 30000,
+          "label": "• Ensemble complet Prêt-à-porter (Tunique + Pantalon) — 30000 \t• Confection Sur Mesure (Prise de mesures à domicile) — 35000 \t• Duo Père & Fils — 45000"
+        }
+      ],
+      "titre": "Ensemble Classique Beige Sable & Poches Passepoilées",
+      "categorie": "homme",
+      "description": "• Tunique manches courtes au style soigné et intemporel, confectionnée dans un tissu beige sable subtilement rayé et respirant. Dotée d'un col chemise souple, de fines surpiqûres horizontales au buste et de deux poches poitrine boutonnées aux finitions argentées. Accompagnée de son pantalon assorti, parfaite pour vos rendez-vous professionnels, cérémonies et sorties élégantes.",
+      "photos": [
+        "/images/image_4e58ade5.jpg"
+      ]
+    },
+    {
+      "formules": [
+        {
+          "prix": 30000,
+          "label": "•  \t• Ensemble complet Prêt-à-porter (Tunique + Pantalon) — 30000 \t• Confection Sur Mesure (Prise de mesures à domicile) — 35000 \t• Duo Père & Fils — 45000"
+        }
+      ],
+      "description": "• Tunique manches courtes au style soigné et intemporel, confectionnée dans un tissu beige sable subtilement rayé et respirant. Dotée d'un col chemise souple, de fines surpiqûres horizontales au buste et de deux poches poitrine boutonnées aux finitions argentées. Accompagnée de son pantalon assorti, parfaite pour vos rendez-vous professionnels, cérémonies et sorties élégantes.",
+      "photos": [
+        "/images/image_f8f4a2f5-1-.jpg"
+      ],
+      "titre": "Ensemble Royal Crème Ivoire & Losange Bleu Marine",
+      "categorie": "homme"
     }
   ]
 }
