@@ -81,6 +81,23 @@
             .modal-details { height: auto; overflow-y: visible; padding: 16px; }
         }
     </style>
+        <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '2141787873131449');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=2141787873131449&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
 </head>
 <body>
     <div class="top-bar">Livraison &amp; prise de mesures &agrave; domicile &agrave; <span>Yaound&eacute;, Douala</span> et partout au Cameroun !</div>
@@ -166,6 +183,7 @@
         function orderWhatsApp() {
             const pack = document.getElementById("modalPack"), label = pack.options[pack.selectedIndex].getAttribute("data-label"), price = parseInt(pack.value).toLocaleString('fr-FR'), type = document.getElementById("modalType").value, measure = document.getElementById("modalMeasure").value, size = document.getElementById("modalSize").value.trim() || "A definir", city = document.getElementById("modalCity").value.trim() || "Non precisee", mLine = (type === "Confection Sur Mesure") ? `Prise de mesures : ${measure}\n` : "";
             const msg = `Bonjour ELEGANTIA ! Je souhaite commander :\n\nModele : ${currentModalProd.titre}\nFormule : ${label}\nOption : ${type}\n${mLine}Tailles : ${size}\nLieu : ${city}\nTotal : ${price} FCFA`;
+            if (typeof fbq === 'function') { fbq('track', 'Lead', { content_name: currentModalProd.titre, value: parseInt(pack.value), currency: 'XAF' }); }
             window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg), '_blank');
         }
         if (window.netlifyIdentity) {
