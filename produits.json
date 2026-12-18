@@ -272,6 +272,90 @@
       ],
       "titre": "Ensemble Royal Crème Ivoire & Losange Bleu Marine",
       "categorie": "homme"
+    },
+    {
+      "formules": [
+        {
+          "prix": 30000,
+          "label": "•  \t• Ensemble complet Prêt-à-porter (Tunique + Pantalon) — 30000 \t• Confection Sur Mesure (Prise de mesures à domicile) — 35000 \t• Duo Père & Fils — 45000"
+        }
+      ],
+      "titre": "Ensemble Distinction Vert Sauge & Plis Tailleur",
+      "categorie": "homme",
+      "description": "Une allure moderne et soignée pour l'homme élégant. Ensemble deux pièces composé d'une tunique à manches courtes en tissu premium fluide vert sauge, rehaussée de plis verticaux structurés ornés de petits boutons discrets sur le buste, et de son pantalon assorti à coupe droite. Parfait pour les cérémonies, le bureau ou vos sorties habillées.",
+      "photos": [
+        "/images/image_27e92e3c.jpg"
+      ]
+    },
+    {
+      "formules": [
+        {
+          "prix": 32000,
+          "label": "•  \t• Ensemble complet Prêt-à-porter (Tunique + Pantalon) — 32000 \t• Confection Sur Mesure (Prise de mesures à domicile) — 38000 \t• Duo Père & Fils — 48000"
+        }
+      ],
+      "titre": "Tunique Longue Prestige Crème & Broderie Grise",
+      "categorie": "homme",
+      "description": "Une coupe longue majestueuse alliant sobriété et raffinement. Confectionnée dans un tissu fluide couleur crème lumineux, sublimée par une broderie géométrique grise finement travaillée au plastron et un col officier net. Accompagnée de son pantalon assorti. Idéale pour les cérémonies, cultes, mariages et grandes réceptions.",
+      "photos": [
+        "/images/image_3456f203.jpg"
+      ]
+    },
+    {
+      "formules": [
+        {
+          "prix": 30000,
+          "label": "• Pack Couple Complet (Robe Femme + Ensemble Homme) — 55000 • Tenue Homme seule (Tunique + Pantalon) — 30000 • Robe Femme seule — 30000 • Pack Famille (Homme + Femme + Enfant) — 70000"
+        }
+      ],
+      "titre": "Ensemble Royal Rouge Carmin & Broderie Noire",
+      "categorie": "homme",
+      "description": "• Affirmez votre présence avec cet ensemble deux pièces au tombé impeccable. Tunique manches courtes en tissu gabardine rouge vif haute tenue, rehaussée d'un col officier bordé de noir et d'une broderie artistique courbe sur le côté gauche qui se prolonge en double liseré jusqu'au bas. Accompagnée de son pantalon assorti.",
+      "photos": [
+        "/images/image_aa291b46.jpg"
+      ]
+    },
+    {
+      "formules": [
+        {
+          "prix": 30000,
+          "label": "•  \t• Pack Couple Complet (Robe Femme + Ensemble Homme) — 55000 \t• Tenue Homme seule (Tunique + Pantalon) — 30000 \t• Robe Femme seule — 30000 \t• Pack Famille (Homme + Femme + Enfant) — 70000"
+        }
+      ],
+      "titre": "Duo Complicité Vanille & Flèches Noires — Pack Couple",
+      "categorie": "famille",
+      "description": "• Un ensemble assorti moderne et remarqué pour vos sorties en couple, dots et célébrations. Tissu doux couleur jaune vanille lumineux orné d'un motif graphique de flèches noires en dégradé sur le buste : robe longue fluide à poches pour Madame et tunique manches courtes avec pantalon assorti pour Monsieur.",
+      "photos": [
+        "/images/image_c06c828c.jpg"
+      ]
+    },
+    {
+      "formules": [
+        {
+          "prix": 32002,
+          "label": "•  \t• Pack Couple Complet (Robe Sirène + Ensemble Homme) — 65000 \t• Robe Sirène Femme seule — 38000 \t• Ensemble Homme seul (Tunique + Pantalon) — 32000"
+        }
+      ],
+      "photos": [
+        "/images/image_dd5b2c12.jpg"
+      ],
+      "description": "L'alliance parfaite entre coupe moderne et touche traditionnelle éclatante. Pour Monsieur : tunique manches longues blanche à col officier rehaussée d'un empiècement en pagne wax géométrique (vert, orange et bleu) et pantalon assorti. Pour Madame : robe sirène épaules dénudées avec col rabattu, basque volantée à la taille et bas évasé assorti. Idéal pour mariages civils, dots et grandes cérémonies.",
+      "titre": "• Duo Prestige Blanc & Pagne Géométrique — Pack Couple",
+      "categorie": "famille"
+    },
+    {
+      "formules": [
+        {
+          "prix": 32000,
+          "label": "• Pack Couple Complet (Robe Sirène + Ensemble Homme) — 65000 • Robe Sirène Femme seule — 38000 • Ensemble Homme seul (Tunique + Pantalon) — 32000"
+        }
+      ],
+      "titre": "Duo Cérémonie Blanc Satiné & Pagne Royal — Pack Couple",
+      "description": "Une allure majestueuse pensée pour vos mariages, dots et célébrations d'exception. Tissu blanc satiné lumineux sublimé par un pagne traditionnel aux motifs losanges bleu roi, jaune or et blanc : tunique manches longues à plastron asymétrique et pantalon assorti pour Monsieur, accompagnés d'une robe sirène à col bateau rabattu et volants structurés pour Madame.",
+      "categorie": "famille",
+      "photos": [
+        "/images/image_19815330.jpg"
+      ]
     }
   ]
 }
