@@ -235,7 +235,19 @@
       "formules": [
         {
           "prix": 30000,
-          "label": "• Pack Couple Complet (Homme + Femme) — 55000 \t• Tenue Homme seule (Tunique + Pantalon) — 30000 \t• Tenue Femme seule (Haut + Pantalon) — 30000 \t• Pack Famille (Homme + Femme + Enfant) — 70000"
+          "label": "Tenue Homme seule (Tunique + Pantalon)"
+        },
+        {
+          "prix": 55000,
+          "label": "Pack Couple Complet (Homme + Femme) "
+        },
+        {
+          "prix": 30000,
+          "label": " Tenue Femme seule (Haut + Pantalon)"
+        },
+        {
+          "prix": 70000,
+          "label": "Pack Famille (Homme + Femme + Enfant)"
         }
       ],
       "description": "• Affichez votre complicité avec cet ensemble assorti homme et femme en tissu à carreaux bordeaux et noir de qualité supérieure. Tunique manches longues avec poches travaillées pour Monsieur et ensemble tunique manches courtes fluide avec pantalon ajusté pour Madame. Idéal pour vos sorties, dots, célébrations et séances photos.",
@@ -249,7 +261,15 @@
       "formules": [
         {
           "prix": 30000,
-          "label": "• Ensemble complet Prêt-à-porter (Tunique + Pantalon) — 30000 \t• Confection Sur Mesure (Prise de mesures à domicile) — 35000 \t• Duo Père & Fils — 45000"
+          "label": "• Ensemble complet Prêt-à-porter (Tunique + Pantalon)"
+        },
+        {
+          "prix": 35000,
+          "label": "Confection Sur Mesure (Prise de mesures à domicile)"
+        },
+        {
+          "prix": 45000,
+          "label": "• Duo Père & Fils "
         }
       ],
       "titre": "Ensemble Classique Beige Sable & Poches Passepoilées",
@@ -263,7 +283,15 @@
       "formules": [
         {
           "prix": 30000,
-          "label": "•  \t• Ensemble complet Prêt-à-porter (Tunique + Pantalon) — 30000 \t• Confection Sur Mesure (Prise de mesures à domicile) — 35000 \t• Duo Père & Fils — 45000"
+          "label": " Ensemble complet Prêt-à-porter (Tunique + Pantalon) "
+        },
+        {
+          "prix": 35000,
+          "label": "Confection Sur Mesure (Prise de mesures à domicile)"
+        },
+        {
+          "prix": 45003,
+          "label": "Duo Père & Fils "
         }
       ],
       "description": "• Tunique manches courtes au style soigné et intemporel, confectionnée dans un tissu beige sable subtilement rayé et respirant. Dotée d'un col chemise souple, de fines surpiqûres horizontales au buste et de deux poches poitrine boutonnées aux finitions argentées. Accompagnée de son pantalon assorti, parfaite pour vos rendez-vous professionnels, cérémonies et sorties élégantes.",
@@ -277,7 +305,11 @@
       "formules": [
         {
           "prix": 30000,
-          "label": "•  \t• Ensemble complet Prêt-à-porter (Tunique + Pantalon) — 30000 \t• Confection Sur Mesure (Prise de mesures à domicile) — 35000 \t• Duo Père & Fils — 45000"
+          "label": "Ensemble complet Prêt-à-porter (Tunique + Pantalon) — 30000 \t• Duo Père & Fils — 45000"
+        },
+        {
+          "prix": 38000,
+          "label": "Confection Sur Mesure (Prise de mesures à domicile) "
         }
       ],
       "titre": "Ensemble Distinction Vert Sauge & Plis Tailleur",
@@ -291,7 +323,15 @@
       "formules": [
         {
           "prix": 32000,
-          "label": "•  \t• Ensemble complet Prêt-à-porter (Tunique + Pantalon) — 32000 \t• Confection Sur Mesure (Prise de mesures à domicile) — 38000 \t• Duo Père & Fils — 48000"
+          "label": " Ensemble complet Prêt-à-porter (Tunique + Pantalon)"
+        },
+        {
+          "prix": 38000,
+          "label": "• Confection Sur Mesure (Prise de mesures à domicile) "
+        },
+        {
+          "prix": 30000,
+          "label": "Duo Père & Fils"
         }
       ],
       "titre": "Tunique Longue Prestige Crème & Broderie Grise",
@@ -333,7 +373,15 @@
       "formules": [
         {
           "prix": 32002,
-          "label": "•  \t• Pack Couple Complet (Robe Sirène + Ensemble Homme) — 65000 \t• Robe Sirène Femme seule — 38000 \t• Ensemble Homme seul (Tunique + Pantalon) — 32000"
+          "label": "Ensemble Homme seul (Tunique + Pantalon) "
+        },
+        {
+          "prix": 65000,
+          "label": "Pack Couple Complet (Robe Sirène + Ensemble Homme)"
+        },
+        {
+          "prix": 38000,
+          "label": " Robe Sirène Femme seule"
         }
       ],
       "photos": [
@@ -347,7 +395,15 @@
       "formules": [
         {
           "prix": 32000,
-          "label": "• Pack Couple Complet (Robe Sirène + Ensemble Homme) — 65000 • Robe Sirène Femme seule — 38000 • Ensemble Homme seul (Tunique + Pantalon) — 32000"
+          "label": "Ensemble Homme seul (Tunique + Pantalon) "
+        },
+        {
+          "prix": 38000,
+          "label": " Robe Sirène Femme seule "
+        },
+        {
+          "prix": 65000,
+          "label": "• Pack Couple Complet (Robe Sirène + Ensemble Homme) "
         }
       ],
       "titre": "Duo Cérémonie Blanc Satiné & Pagne Royal — Pack Couple",
