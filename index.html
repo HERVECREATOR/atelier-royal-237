@@ -146,6 +146,10 @@
     <script>
         const WHATSAPP_NUMBER = "237691120467";
         let PRODUITS = [], modalPhotoIdx = 0, currentModalProd = null;
+        const STATS_URL = "https://script.google.com/macros/s/AKfycbwtVWpkIl7UDZlKFJCsNwWMQQrHmp7LQI8rsDiKNWrubVzMi5jDy4SkAd7Rl8qYujInfA/exec";
+function trackEvent(action, modele = "Boutique") {
+    fetch(`${STATS_URL}?action=${encodeURIComponent(action)}&modele=${encodeURIComponent(modele)}`, { mode: "no-cors" }).catch(() => {});
+}
         async function loadProducts() {
             try {
                 const res = await fetch('produits.json');
@@ -168,6 +172,7 @@
         function openModal(prodId) {
             currentModalProd = PRODUITS.find(p => p.id === prodId);
             if (!currentModalProd) return;
+            trackEvent("clic_modele", currentModalProd.titre);
             modalPhotoIdx = 0;
             const p = currentModalProd, firstPrice = p.formules[0].prix.toLocaleString('fr-FR'), multi = p.photos.length > 1;
             const opts = p.formules.map(f => `<option value="${f.prix}" data-label="${f.label}">${f.label} (${f.prix.toLocaleString('fr-FR')} FCFA)</option>`).join("");
@@ -184,6 +189,7 @@
             const pack = document.getElementById("modalPack"), label = pack.options[pack.selectedIndex].getAttribute("data-label"), price = parseInt(pack.value).toLocaleString('fr-FR'), type = document.getElementById("modalType").value, measure = document.getElementById("modalMeasure").value, size = document.getElementById("modalSize").value.trim() || "A definir", city = document.getElementById("modalCity").value.trim() || "Non precisee", mLine = (type === "Confection Sur Mesure") ? `Prise de mesures : ${measure}\n` : "";
             const msg = `Bonjour ELEGANTIA ! Je souhaite commander :\n\nModele : ${currentModalProd.titre}\nFormule : ${label}\nOption : ${type}\n${mLine}Tailles : ${size}\nLieu : ${city}\nTotal : ${price} FCFA`;
             if (typeof fbq === 'function') { fbq('track', 'Lead', { content_name: currentModalProd.titre, value: parseInt(pack.value), currency: 'XAF' }); }
+            trackEvent("whatsapp", currentModalProd.titre);
             window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg), '_blank');
         }
         if (window.netlifyIdentity) {
@@ -191,6 +197,7 @@
                 if (!u) window.netlifyIdentity.on("login", () => { document.location.href = "/admin/"; });
             });
         }
+        trackEvent("visite", "Boutique");
         loadProducts();
  </script>
 </body>
