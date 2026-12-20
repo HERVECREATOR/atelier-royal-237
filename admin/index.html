@@ -6,7 +6,45 @@
   <title>Gestion Boutique - L'Atelier Royal 237</title>
   <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
 </head>
-<body>
+<body><div id="stats-panel" style="background: linear-gradient(135deg, #240b11, #4a121d); color: #fff; padding: 16px 20px; font-family: 'Segoe UI', sans-serif; border-bottom: 2px solid #d4af37;">
+    <div style="max-width: 1100px; margin: 0 auto;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
+            <strong style="color: #d4af37; font-size: 1.05rem; letter-spacing: 1px;">📊 ANALYSE DE LA BOUTIQUE ELEGANTIA</strong>
+            <button onclick="chargerStats()" style="background: #d4af37; color: #240b11; border: none; padding: 5px 12px; border-radius: 5px; font-weight: bold; cursor: pointer; font-size: 0.8rem;">Actualiser les chiffres</button>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;">
+            <div style="background: rgba(255,255,255,0.08); padding: 12px; border-radius: 8px; border-left: 3px solid #d4af37;">
+                <div style="font-size: 0.78rem; color: #f5e6c4;">VISITEURS TOTAL</div>
+                <div id="stat-visites" style="font-size: 1.6rem; font-weight: bold;">...</div>
+            </div>
+            <div style="background: rgba(255,255,255,0.08); padding: 12px; border-radius: 8px; border-left: 3px solid #25D366;">
+                <div style="font-size: 0.78rem; color: #f5e6c4;">CLICS WHATSAPP</div>
+                <div id="stat-whatsapp" style="font-size: 1.6rem; font-weight: bold; color: #25D366;">...</div>
+            </div>
+            <div style="background: rgba(255,255,255,0.08); padding: 12px; border-radius: 8px; border-left: 3px solid #f5d77f;">
+                <div style="font-size: 0.78rem; color: #f5e6c4;">TOP MODÈLES LES PLUS CLIQUÉS</div>
+                <div id="stat-top" style="font-size: 0.85rem; margin-top: 4px; line-height: 1.4;">Chargement...</div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+async function chargerStats() {
+    try {
+        const res = await fetch("https://script.google.com/macros/s/AKfycbwtVWpkIl7UDZlKFJCsNwWMQQrHmp7LQI8rsDiKNWrubVzMi5jDy4SkAd7Rl8qYujInfA/exec");
+        const data = await res.json();
+        document.getElementById("stat-visites").innerText = data.visites || 0;
+        document.getElementById("stat-whatsapp").innerText = data.whatsapp || 0;
+        const entries = Object.entries(data.vuesModeles || {}).sort((a, b) => b[1] - a[1]);
+        document.getElementById("stat-top").innerHTML = entries.length
+            ? entries.slice(0, 4).map(([nom, nb], i) => `${i + 1}. <b>${nom}</b> (${nb} clics)`).join("<br>")
+            : "Aucun clic enregistré";
+    } catch (e) {
+        document.getElementById("stat-top").innerText = "Erreur de chargement";
+    }
+}
+chargerStats();
+</script>
   <script src="https://cdn.jsdelivr.net/npm/decap-cms@^3.0.0/dist/decap-cms.js"></script>
 </body>
 </html>
